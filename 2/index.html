@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Las luces del apagón</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;
+--bg:#1b0a24;--ink:light-dark(#2c0a1c,#ffe6ee);--soft:light-dark(#73405a,#d9a3b9);
+--card:#2e1340;--line:light-dark(#e9b9ca,#6b2b4b);--agar:#a3205a;--agar2:#7c1444;
+--colony:#ffd34f;--good:light-dark(#0b6b5d,#6fe0cc);--goodbg:light-dark(#d5f5ee,#0c3f39);--fix:light-dark(#8a4b00,#ffcf7a);--fixbg:light-dark(#fff0cf,#4a2d05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,9vw,68px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,5vw,38px);font-weight:700}h3{font-size:20px;font-weight:700}
+p{margin:0;max-width:62ch}
+button,textarea{font:inherit;color:inherit}
+button{min-height:48px;border-radius:14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--colony);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.go{background:var(--agar);color:#fff;border:0;padding:12px 26px;font-weight:700;font-size:18px}
+.go{display:inline-block;text-decoration:none;line-height:24px;border-radius:14px}.go:hover{background:var(--agar2)}.go:disabled{opacity:.42;cursor:not-allowed}
+.quiet{background:none;border:2px solid var(--line);padding:9px 18px;font-weight:600}
+.hero{background:var(--agar);color:#fff;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;overflow:clip}
+.hero>div{padding:40px 20px 40px max(6vw,20px);display:grid;gap:20px;justify-items:start}
+.hero svg{width:118%;display:block}
+.hero p{font-size:19px}.hero .go{background:var(--colony);color:#2c0a1c}.hero small{font-size:15px;color:#ffdbe7}
+header{position:sticky;top:0;z-index:2;background:var(--agar);color:#fff;display:flex;align-items:center;gap:14px;padding:8px max(16px,calc(50vw - 380px))}
+header svg{width:52px;height:52px;flex:none}header b{font-family:Gabarito;font-size:18px;display:block;line-height:1.2}
+header span{font-size:15px;color:#ffdbe7}header .pts{margin-left:auto;text-align:right;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{max-width:792px;margin:auto;padding:32px 16px 72px;display:grid;gap:24px}
+.es{color:var(--soft);font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);border:2px solid var(--line);padding:12px 16px;text-align:left;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--agar)}.opt:disabled{cursor:default;color:inherit}
+.opt.ok{background:var(--goodbg);border-color:var(--good)}.opt.no{background:var(--fixbg);border-color:var(--fix);text-decoration:line-through}
+.note{border-radius:14px;padding:14px 18px;background:var(--fixbg)}.note.ok{background:var(--goodbg)}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plate{display:grid;gap:10px;align-content:start}.plate svg{width:100%;max-width:220px;margin:auto}
+.near{border-radius:50%;border:5px solid #ffd9e5;box-shadow:2px 4px 0 #4d0a2a59}.plate p{font-size:16px;text-align:center}.plate .opt{text-align:center;padding:8px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips .opt{min-width:64px;text-align:center;padding:8px 16px}
+.q{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:14px}
+.q>p:first-child{font-size:20px;font-weight:600;line-height:1.4}
+textarea{width:100%;min-height:150px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);line-height:1.5;resize:vertical}
+label.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;cursor:pointer}
+label.ck input{width:26px;height:26px;margin:0;accent-color:var(--agar)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mine{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;background:var(--bg);padding:14px}
+.graph svg{width:100%;display:block}.graph text{fill:var(--ink);font:14px Figtree,sans-serif}
+.chat{display:grid;gap:8px;justify-items:start}.chat p{background:var(--card);border-radius:4px 18px 18px 18px;padding:8px 16px;max-width:min(88%,54ch)}
+.chat p.n{justify-self:end;border-radius:18px 4px 18px 18px;background:light-dark(#ffd0de,#5e1f40)}.chat b{display:block;font-size:14px;color:light-dark(#8e1a4d,#ffb3cb)}.chat p.sys{justify-self:center;background:none;font-size:15px;color:var(--soft);text-align:center}
+.meme{background:var(--colony);color:#2c0a1c;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;padding:20px 12px 20px 22px;gap:10px;overflow:clip}
+.meme p{font:800 clamp(21px,4.6vw,28px)/1.12 Gabarito,sans-serif;text-wrap:balance}.meme p+p{margin-top:12px}.meme svg{width:150px;margin-bottom:-26px}
+@media(max-width:480px){.meme{grid-template-columns:minmax(0,1fr) 112px}.meme svg{width:118px}}
+.learn{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:16px}.learn svg{width:100%;max-width:560px;margin:auto;display:block}.learn text{fill:var(--ink);font:600 15px Figtree,sans-serif}
+.scene{margin:0;display:grid;gap:10px;justify-items:center}.scene svg{width:100%;max-width:440px}.scene figcaption{min-height:4.6em;max-width:46ch;text-align:center;font-weight:600}
+.scene text{font:700 18px Gabarito,sans-serif}.scene .dk{fill:#2c0a1c}.scene .wt{fill:#fff}
+.born,.med,.flash,.n2,.ax{opacity:0}.die,.born{transform-box:fill-box;transform-origin:center}.born{transform:scale(.2)}
+[data-st="1"] .med,[data-st="2"] .med,.sel[data-st="3"] .born{opacity:1}.sel[data-st="3"] .born{transform:none}
+.sel[data-st="2"] .die,.sel[data-st="3"] .die{opacity:0;transform:scale(.2)}
+.lock[data-st="1"] .key{transform:translateY(54px)}.lock[data-st="3"] .key{transform:translateY(27px) rotate(9deg)}.key{transform-box:fill-box;transform-origin:center}
+.lock[data-st="2"] .flash,.lock[data-st="3"] .flash,.lock[data-st="3"] .n2{opacity:1}.lock[data-st="3"] .n1{opacity:0}
+.aux[data-st="1"] .ax,.aux[data-st="2"] .ax{opacity:1;transform:translateX(-8px)}
+.b1{transform-origin:165px 140px}.b2{transform-origin:165px 98px}.b3{transform-origin:165px 56px}.aux[data-st="2"] :is(.b1,.b2,.b3){transform:rotate(15deg)}
+.wl,.wr{transform-box:fill-box;transform-origin:bottom}.osm[data-st="2"] .wl{transform:scaleY(.78)}.osm[data-st="2"] .wr{transform:scaleY(1.22)}
+.osm[data-st="1"] .h2o{transform:translateX(18px)}.osm[data-st="2"] .h2o{transform:translateX(118px)}
+.learn ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.snd{flex:none;width:44px;min-height:44px;background:none;border:0;color:#fff;font-size:22px;padding:0}.snd[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.pop{position:fixed;z-index:5;font:800 30px Gabarito,sans-serif;color:#2c0a1c;background:var(--colony);border-radius:99px;padding:2px 16px;pointer-events:none}
+.conf{position:fixed;z-index:4;top:70px;left:50%;width:10px;height:14px;border-radius:3px;pointer-events:none;opacity:0}
+.rank{font:700 22px Gabarito,sans-serif}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop 1.1s ease-out forwards}.conf{animation:conf 1s ease-out forwards}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.25);opacity:1}70%{transform:translateY(0);opacity:1}to{transform:translateY(-34px);opacity:0}}
+@keyframes conf{0%{opacity:1;transform:none}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.score{font:800 clamp(64px,16vw,112px)/.9 Gabarito;color:light-dark(var(--agar),var(--colony))}
+[hidden]{display:none!important}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr);align-content:start}.hero>svg{order:-1;width:112%;margin:-34% -6% 0}.hero>div{padding:20px 20px 36px}.hero p{font-size:18px}
+.plates{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:120px minmax(0,1fr);column-gap:16px;align-items:center}.plate svg{grid-row:span 3}.plate p{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.scene svg *{transition:transform .8s cubic-bezier(.3,.8,.3,1),opacity .6s}.zone{transition:r .9s cubic-bezier(.2,.8,.2,1)}}
+.hero{background:#1b0a24}.hero small{color:#d9a3b9}
+.a1,.a2,.a3{opacity:0}[data-st="1"] .a1,[data-st="2"] .a1,[data-st="3"] .a1,[data-st="2"] .a2,[data-st="3"] .a2,[data-st="3"] .a3{opacity:1}
+.fig{background:#160719;border-radius:14px;padding:12px}.fig svg{width:100%;display:block;max-width:520px;margin:auto}.fig text{fill:#ffe6ee;font:600 14px Figtree,sans-serif}.fig p{text-align:center;margin:6px auto 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border:2px solid var(--line);padding:8px 14px;text-align:center}th{text-align:left;font-weight:600}
+.path{margin:0;padding-left:22px;display:grid;gap:6px;color:var(--soft);font-size:16px}.path b{color:var(--colony)}
+input[data-n]{font:700 22px Gabarito,sans-serif;width:120px;min-height:48px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{background:var(--colony);color:#2c0a1c}.go:hover{background:#ffe07a}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const KEY='mision-luces-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const queen=(m)=>{const eyes={calm:'<path d="M40 66q8-8 16 0M74 66q8-8 16 0" fill="none"/>',cry:'<circle cx="48" cy="64" r="6" fill="#2c0a1c"/><circle cx="82" cy="64" r="6" fill="#2c0a1c"/><path d="M46 74q-9 15 0 20q9-5 0-20M84 74q-9 15 0 20q9-5 0-20" fill="#7fd4ff" stroke="none"/>',shock:'<circle cx="48" cy="64" r="10" fill="#fff"/><circle cx="82" cy="64" r="10" fill="#fff"/><circle cx="48" cy="64" r="3" fill="#2c0a1c"/><circle cx="82" cy="64" r="3" fill="#2c0a1c"/>'}[m];
+  const mouth={calm:'<path d="M54 86q14 10 26-4" fill="none"/>',cry:'<path d="M53 92q12-13 24 0" fill="none"/>',shock:'<ellipse cx="65" cy="91" rx="7" ry="9" fill="#2c0a1c"/>'}[m];
+  return `<svg viewBox="0 0 130 140" aria-hidden="true" stroke="#2c0a1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 104q-14 8-14 24M108 104q14 8 14 24M48 120v16M82 120v16" fill="none"/><rect x="18" y="34" width="94" height="88" rx="44" fill="#a3205a"/><path d="M30 60q4-14 18-18" fill="none" stroke="#e98ab0"/><path d="M40 36l-6-26 17 12 14-18 14 18 17-12-6 26z" fill="#fff"/>${eyes}${mouth}<path d="M36 58l-7-6M94 58l7-6"/></svg>`};
+const meme=(a,b,m)=>`<div class="meme"><div><p>${a}</p><p>${b}</p></div>${queen(m)}</div>`;
+const chat=l=>`<div class="chat">${l.map(([w,t])=>w?`<p class="${w==='Nico'?'n':''}"><b>${w}</b>${t}</p>`:`<p class="sys">${t}</p>`).join('')}</div>`;
+
+/* Figuras de luces */
+const bulb=(x,y,r=7,f='#ffd34f',c='')=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const rowA=(n,x0,y,d=20,g=8,r=7)=>{let h=`<path d="M${x0-r} ${y-r-3}H${x0+n*(3*d+g)+r}" stroke="#8a6a9a" stroke-width="2"/>`+bulb(x0,y,r,'#fff');for(let k=0;k<n;k++)for(let j=0;j<3;j++)h+=bulb(x0+d+g+k*(3*d+g)+j*d,y,r);return h};
+const figA=()=>`<div class="fig"><svg viewBox="0 0 340 150" role="img" aria-label="Figure 1: one white light and 3 yellow lights. Figure 2: one white light and 6 yellow lights. Figure 3: one white light and 9 yellow lights.">${[1,2,3].map(n=>`<text x="6" y="${n*46-12}">Figure ${n}</text>${rowA(n,92,n*46-17)}`).join('')}</svg></div>`;
+const figA6=()=>`<div class="fig"><svg viewBox="0 0 340 50" role="img" aria-label="Figure 6: one white light and six groups of three yellow lights, 19 in total.">${rowA(6,14,28,15,5,5)}</svg><p class="es">Figure 6, dibujada. Cuéntalas si quieres.</p></div>`;
+const grid=(n,x0,y0,s=18,r=6)=>{let h='';for(let i=0;i<n;i++)for(let j=0;j<=n;j++)h+=bulb(x0+j*s,y0+i*s,r);return h};
+const figB=()=>`<div class="fig"><svg viewBox="0 0 340 120" role="img" aria-label="Figure 1: 1 row of 2 lights. Figure 2: 2 rows of 3 lights. Figure 3: 3 rows of 4 lights.">${grid(1,30,60)}${grid(2,112,42)}${grid(3,216,24)}<text x="39" y="108" text-anchor="middle">Figure 1</text><text x="130" y="108" text-anchor="middle">Figure 2</text><text x="243" y="108" text-anchor="middle">Figure 3</text></svg></div>`;
+const figB6=()=>`<div class="fig"><svg viewBox="0 0 340 112" role="img" aria-label="Figure 6: 6 rows of 7 lights, 42 in total.">${grid(6,116,12,17,5.5)}</svg><p class="es">Figure 6, dibujada: 6 filas de 7.</p></div>`;
+const table=(name,v)=>`<table><tr><th>Figure (n)</th>${v.map((_,i)=>`<td>${i+1}</td>`).join('')}</tr><tr><th>${name}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+
+/* Animaciones por pasos. Los ejemplos usan otros patrones para no regalar los retos. */
+const SC={
+ grow:{c:['Figura 1: una luz roja fija y 1 par de amarillas. Son 3.','Figura 2: la misma roja y 2 pares. Son 5. Subió 2.','Figura 3: la roja y 3 pares. Son 7. Subió 2 otra vez.','Siempre hay n pares y 1 roja fija. Por eso la regla de este ejemplo es 2n + 1.'],
+  v:`${bulb(40,100,11,'#ff6b8f')}${[0,1,2].map(k=>`<g class="${k?'a'+k:''}">${bulb(92+k*78,82,11)}${bulb(92+k*78,118,11)}<path d="M${92+k*78} 93v14" stroke="#8a6a9a" stroke-width="3"/></g>`).join('')}<text class="a3 wt" x="170" y="180" text-anchor="middle">2n + 1</text>`},
+ sq:{c:['Figura 1: 1 luz.','Figura 2: 4 luces. Subió 3.','Figura 3: 9 luces. Subió 5. La diferencia cambia, así que no es lineal.','Mira la forma: n filas con n luces cada una. La regla de este ejemplo es n × n.'],
+  v:`${bulb(40,100,9)}<g class="a1">${[0,1].map(i=>[0,1].map(j=>bulb(104+j*26,88+i*26,9)).join('')).join('')}</g><g class="a2">${[0,1,2].map(i=>[0,1,2].map(j=>bulb(206+j*26,74+i*26,9)).join('')).join('')}</g><text class="a3 wt" x="170" y="184" text-anchor="middle">n × n</text>`}
+};
+const scene=k=>`<figure class="scene ${k}" data-k="${k}" data-st="0"><svg viewBox="0 0 340 204" aria-hidden="true">${SC[k].v}</svg><figcaption aria-live="polite">${SC[k].c[0]}</figcaption><button class="quiet" data-a="step">Siguiente paso</button></figure>`;
+const LEARN={
+ 2:{h:'Los cinco pasos de una investigación de patrones',svg:scene('grow'),l:['<strong>Predict</strong>: di cuántas tendrá la figura que sigue.','<strong>Describe</strong>: cuenta con palabras cómo cambia de una figura a la siguiente.','<strong>General rule</strong>: una fórmula con n que sirve para cualquier figura. Si siempre sube lo mismo, ese número multiplica a n.','<strong>Verify</strong>: prueba la regla con una figura que no usaste para encontrarla y compárala con la figura real.','<strong>Justify</strong>: explica por qué funciona, mirando cómo está construida la figura.']},
+ 4:{h:'Cuando la diferencia no es constante',svg:scene('sq'),l:['Si de una figura a la otra siempre sube lo mismo, el patrón es <strong>linear</strong> y la regla tiene la forma an + b.','Si la diferencia cambia, no es lineal. Ninguna regla an + b va a servir para todas las figuras.','Entonces mira la <strong>estructura</strong>: filas, columnas, grupos que se repiten.','Una regla puede funcionar en dos figuras y fallar en la tercera. Por eso se verifica con una figura más.']},
+ 6:{h:'Verify no es lo mismo que justify',l:['<strong>Verify</strong> responde «¿funciona?». Pruebas un número y comparas.','<strong>Justify</strong> responde «¿por qué funciona?». Hablas de cómo está hecha la figura, sin probar números.','Ejemplo con el patrón de la luz roja: “Figure n has n pairs of lights, which is 2n, plus 1 red light that is always there. So the total is 2n + 1.”','Fíjate en la forma: partes de la figura, cuánto vale cada parte en términos de n, y al final la regla.']}
+};
+const learn=(k,seen)=>{const e=LEARN[k];return `<section class="learn"><h2>${e.h}</h2>${e.svg||''}<ul>${e.l.map(t=>`<li>${t}</li>`).join('')}</ul><div><button class="go" data-a="learned">${seen?'Volver al reto':'Ya lo entendí, vamos al reto'}</button></div></section>`};
+const again='<div><button class="quiet" data-a="relearn">Ver la explicación otra vez</button></div>';
+
+const CHAT={
+1:[['','El hospital sigue sin luz'],['Sofi','Nico, ¿por qué sonó Silvestre justo antes del apagón?'],['Nico','Coincidencia. Los parlantes tienen vida propia.'],['Sofi','El técnico dice que alguien conectó algo enorme en la terraza.'],['Nico','Jefa, antes de que me interroguen: ¿todavía se acuerda del caso de ayer?']],
+2:[['Sofi','El generador de emergencia solo aguanta 100 luces.'],['Nico','Yo colgué unas luces. Pocas. Un detalle.'],['Sofi','¿Cuántas son «pocas»?'],['Nico','Depende de la figura. Van creciendo. Es arte.'],['Sofi','Jefa, hay que sacar la cuenta antes de prender algo.']],
+3:[['Nico','Cada noche le agrego luces a la guirnalda. Tiene un patrón.'],['Sofi','¿Cada noche? ¿Desde cuándo?'],['Nico','Desde que llegaste al hospital. Pero eso no viene al caso.']],
+4:[['Sofi','En la terraza hay algo tapado con una sábana.'],['Nico','No mires. Es una sorpresa. Y no crece como la guirnalda.'],['Sofi','¿Cómo que no crece igual?'],['Nico','La guirnalda sube de a 3. Esto se emociona más cada vez.']],
+5:[['Nico','Es un mural de luces. Yo ya tengo la regla: 4n − 2.'],['Sofi','¿La verificaste?'],['Nico','Funciona con la figura 1 y con la 2. Suficiente.'],['Sofi','Jefa, por favor.']],
+6:[['Sofi','El técnico no prende nada sin una explicación por escrito.'],['Nico','Dile que confíe.'],['Sofi','Quiere saber por qué funciona la regla, no que le prometan que funciona.']]};
+const FIN=[['','El técnico lee tu explicación y sube el interruptor'],['','El mural se enciende sobre toda la terraza'],['Sofi','Nico. Son 110 luces. ¿Para qué es todo esto?'],['Nico','Es la figura 10. Hoy cumples diez meses en el hospital.'],['','Sofi está escribiendo…'],['','Suena Calvin Harris a todo volumen'],['Nico','Esta vez no fui yo.'],['','Alguien más está en la terraza']];
+const EX=['<strong>Susceptible</strong>: el antibiótico sí le hace daño. <strong>Resistant</strong>: la bacteria sobrevive aunque haya antibiótico. «Immune» se dice de personas, no de bacterias.','La cadena es DNA, proteína, antibiótico. Una <strong>mutation</strong> cambia el DNA; con eso cambia la forma de la proteína, y el antibiótico ya no encaja.','Una <strong>sample</strong> pequeña o de un solo lugar no representa a todos. Otros lugares pueden ser distintos.'];
+const WARM=[
+ {q:'A bacterium survives an antibiotic that kills the others. It is…',o:['resistant','susceptible','immune'],a:0,w:'Resistant. Lo recordaste de ayer, sin mirar.'},
+ {q:'A mutation makes an antibiotic stop working because…',o:['the antibiotic gets tired','the shape of the target protein changes','the bacterium learns from the others'],a:1,w:'DNA cambia, la proteína cambia de forma y el antibiótico ya no encaja.'},
+ {q:'Why can data from one hospital not describe the whole world?',o:['Hospitals never share data','The numbers are too big','It is a small sample and other places may be different'],a:2,w:'Una muestra pequeña no es representativa. Esto vuelve en el examen.'}
+];
+/* Retos guiados: t num (respuesta numérica) o mc (opciones). */
+const TASKS={
+3:{h:'La guirnalda de Nico',es:'Una luz blanca al inicio y grupos de luces amarillas. L es el número total de luces.',fig:figA,tb:['L',[4,7,'?']],sum:'Figure n has 3n + 1 lights. Figure 33 has exactly 100: lo máximo que aguanta el generador.',t:[
+ {s:'Count',q:'How many lights are there in Figure 3?',a:10,hint:'Cuenta la blanca y después las amarillas de la tercera fila.',ok:'10. Ya tienes 4, 7 y 10.'},
+ {s:'Predict',q:'Predict the number of lights in Figure 4.',a:13,hint:'Mira cuánto sube de 4 a 7 y de 7 a 10.',ok:'13. Sube 3 cada vez.'},
+ {s:'Predict',q:'And in Figure 5?',a:16,hint:'Súmale lo mismo a la figura 4.',ok:'16.'},
+ {s:'Describe',q:'Which sentence describes the pattern?',o:['Each figure has double the lights of the one before','Each figure has 3 more lights than the one before','The number of lights goes up by 4 each time'],a:1,hint:'Compara dos figuras seguidas: ¿se suma o se multiplica? ¿Cuánto?',ok:'Describir es decir cómo cambia, con palabras.'},
+ {s:'General rule',q:'Which rule gives L for Figure n?',o:['L = n + 3','L = 4n','L = 3n + 1'],a:2,hint:'Sube de a 3, así que el 3 multiplica a n. Después revisa con la figura 1: ¿cuánto falta para llegar a 4?',ok:'3n por los grupos de 3, y + 1 por la luz blanca.'},
+ {s:'Verify',q:'Use the rule for Figure 6. What is 3 × 6 + 1?',a:19,hint:'Primero la multiplicación, después la suma.',ok:'19 con la regla y 19 en el dibujo. Eso es verificar: probar con una figura que no usaste.',after:figA6},
+ {s:'Justify',q:'Why does the rule 3n + 1 work?',o:['Because it gives the right answer for Figures 1, 2 and 3','Because Figure n has n groups of 3 lights, which is 3n, plus the 1 white light','Because the number of lights is always bigger than n'],a:1,hint:'Justificar no es probar números. Mira de qué está hecha la figura.',ok:'Eso es justificar: explicas la regla con la estructura. La primera opción solo verifica.'},
+ {s:'Use the rule',q:'How many lights are there in Figure 20?',a:61,hint:'3 × 20 + 1.',ok:'61. Nadie quiere dibujar esa.'},
+ {s:'Work backwards',q:'The generator can power 100 lights. Which figure has exactly 100 lights?',a:33,hint:'3n + 1 = 100. Quita el 1 y después divide entre 3.',ok:'Figure 33. Resolviste una ecuación sin que nadie la llamara así.'}]},
+5:{h:'El mural escondido',es:'Luces en filas y columnas. T es el número total de luces.',fig:figB,tb:['T',[2,6,'?']],sum:'Figure n has n rows of n + 1 lights, so T = n(n + 1). La regla de Nico se cayó en la figura 3.',t:[
+ {s:'Count',q:'How many lights are there in Figure 3?',a:12,hint:'Cuenta filas y columnas: 3 filas de 4.',ok:'12. Tienes 2, 6 y 12.'},
+ {s:'Predict',q:'The differences so far are 4 and 6. Predict the number of lights in Figure 4.',a:20,hint:'Las diferencias van 4, 6… ¿cuál sigue? Súmasela a 12.',ok:'20. La diferencia ahora fue 8.'},
+ {s:'Describe',q:'The differences are 4, 6, 8. Is the pattern linear?',o:['Yes, because it always goes up','No, because the difference is not constant','Yes, because the differences are even numbers'],a:1,hint:'Lineal quiere decir que siempre sube lo mismo.',ok:'No es lineal. Una regla tipo an + b no va a servir.'},
+ {s:'Verify',q:'Nico’s rule is T = 4n − 2. Test it for Figure 3. What is 4 × 3 − 2?',a:10,hint:'12 − 2.',ok:'La regla dice 10.'},
+ {s:'Verify',q:'Figure 3 really has 12 lights. What do you conclude?',o:['The rule is correct because it works for Figures 1 and 2','Figure 3 must be drawn wrong','The rule fails for Figure 3, so it is not the general rule'],a:2,hint:'Una regla general tiene que servir para todas las figuras.',ok:'Un solo caso que falla tumba la regla. Por eso se verifica con una figura más.'},
+ {s:'General rule',q:'Look at the shape. Figure n has n rows. How many lights are in each row?',o:['n','n + 1','2n'],a:1,hint:'Figura 1: 1 fila de 2. Figura 2: 2 filas de 3. Figura 3: 3 filas de 4.',ok:'n filas de n + 1 luces. La regla es T = n × (n + 1).'},
+ {s:'Verify',q:'Verify T = n(n + 1) with Figure 6. What is 6 × 7?',a:42,hint:'6 filas de 7.',ok:'42 con la regla y 42 en el dibujo.',after:figB6},
+ {s:'Use the rule',q:'How many lights are there in Figure 10?',a:110,hint:'10 × 11.',ok:'110. Más de lo que aguanta el generador.'}]}
+};
+const OPEN=[{h:'La explicación para el técnico',es:'El técnico no prende el mural sin entender la regla.',
+  q:'Justify why the rule T = n(n + 1) gives the number of lights in Figure n.',m:3,
+  v:['Verify','Justify','Describe'],va:1,vw:'Justify: explica por qué funciona usando la estructura de la figura.',n:[1,2,3],na:2,nw:'Vale 3 puntos: filas, luces por fila y cómo se juntan en la regla.',
+  hint:'Start with: “Figure n has n rows…”. Then say how many lights are in each row, and finish with “so the total is…”.',
+  c:['I say that Figure n has n rows.','I say that each row has n + 1 lights (one more than the number of rows).','I connect them: total = rows × lights in each row, so T = n(n + 1).'],
+  model:'Figure n has n rows of lights. Each row has one more light than the number of rows, so it has n + 1 lights. The total is the number of rows multiplied by the lights in each row, so T = n(n + 1).'}];
+const FINAL=[
+ {k:'encontrar una regla lineal',q:'A pattern has 5, 9, 13, 17 lights. Which rule gives the number of lights in Figure n?',o:['n + 4','4n + 1','5n'],a:1,w:'Sube de a 4, así que 4n. La figura 1 tiene 5, entonces + 1.'},
+ {k:'qué es verify',q:'What does it mean to verify a rule?',o:['Explain why it works using the shape','Write it using the letter n','Test it with a figure you did not use to find it and compare with the real figure'],a:2,w:'Verify es probar y comparar. Explicar por qué es justify.'},
+ {k:'qué es justify',q:'Which answer justifies the rule L = 3n + 1?',o:['There are n groups of 3 lights and 1 white light, so 3n + 1','For Figure 2, 3 × 2 + 1 = 7, which is correct','The pattern goes 4, 7, 10, 13'],a:0,w:'Justify habla de la estructura. La segunda verifica y la tercera describe.'},
+ {k:'lineal o no lineal',q:'A pattern has 3, 8, 15, 24 lights. Is it linear?',o:['Yes, because it increases every time','No, because the differences are 5, 7, 9 and not constant','Yes, because the rule has an n'],a:1,w:'Si la diferencia cambia, no es lineal.'},
+ {k:'usar la regla hacia atrás',q:'L = 2n + 5. Which figure has 45 lights?',o:['Figure 20','Figure 25','Figure 40'],a:0,w:'2n + 5 = 45, entonces 2n = 40 y n = 20.'}
+];
+const MEME={3:['La regla, después de verificarla','Yo: confirmada, mi amor','calm'],5:['4n − 2 en la figura 1 y en la 2','4n − 2 en la figura 3','cry'],6:['Verify: funciona','Justify: y te explico por qué','shock']};
+
+const LAST=9;
+const tk=()=>({i:0,tries:0,wrong:[],val:'',done:0,sol:0,res:[]});
+const fresh=()=>({s:0,w:{i:0,tried:[],pts:0,first:0},k:{3:tk(),5:tk()},l:{},o:OPEN.map(()=>({v:null,n:null,t:'',st:0,k:[],fix:'',fixed:0,hint:0})),f:{i:0,pick:null,ok:0,miss:[]},r:{fun:'',hard:'',more:'',song:'',txt:''},t0:0,t1:0});
+let S;
+const marks=o=>o.k.filter(Boolean).length;
+const tpts=()=>[3,5].reduce((a,k)=>a+S.k[k].res.reduce((x,y)=>x+y,0),0);
+const pts=()=>S.w.pts+tpts()+(S.bonus||0)+S.f.ok*20+S.o.reduce((a,o,i)=>a+(o.st>1?marks(o)*10+(o.fixed||marks(o)===OPEN[i].m?20:0):0),0);
+const ping=k=>{if(location.hostname==='localhost')return;try{new Image().src='https://automation.quan-tek.com/webhook/juli-paso-BhDt2yUpUwow?m=2&k='+k+'&p='+pts()+'&s='+((S.f&&S.f.ok)||0)+'&t='+(S.t0?Math.min(180,Math.max(1,Math.round((Date.now()-S.t0)/60000))):0)+'&r='+Date.now()}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const hit=ok=>{if(ok){S.streak=(S.streak||0)+1;S.best=Math.max(S.best||0,S.streak);if(S.streak>=3)S.bonus=(S.bonus||0)+5}else S.streak=0};
+let ac;
+const app=document.getElementById('app');
+const cheer=n=>{const b=app.querySelector('.pts')?.getBoundingClientRect();if(!b)return;
+  const e=document.createElement('div');e.className='pop';e.textContent='+'+n;e.style.top=b.bottom+6+'px';e.style.right='12px';document.body.append(e);setTimeout(()=>e.remove(),1200);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<16;i++){const c=document.createElement('i');c.className='conf';c.style.background=['#ffd34f','#fff','#ff8fb6','#6fe0cc'][i%4];c.style.setProperty('--x',(Math.random()*300-150|0)+'px');c.style.setProperty('--y',(Math.random()*220+40|0)+'px');c.style.setProperty('--r',(Math.random()*720|0)+'deg');document.body.append(c);setTimeout(()=>c.remove(),1100)}
+  if(!S.mute)try{ac??=new AudioContext();[660,880,(S.streak||0)>=3?1175:0].filter(Boolean).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch{}};
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+const NAMES=['','Lo de ayer','Los cinco pasos','La guirnalda','Otro tipo de patrón','El mural','La explicación','Sin mirar','Tu opinión','Informe'];
+const garland=n=>`<svg viewBox="0 0 60 52" aria-hidden="true"><path d="M2 14q28 22 56 0" fill="none" stroke="#ffdbe7" stroke-width="2"/>${[0,1,2,3,4].map(i=>`<circle cx="${8+i*11}" cy="${[21,27,29,27,21][i]+5}" r="5" fill="${i<n?'#ffd34f':'#6b2b4b'}"/>`).join('')}</svg>`;
+const top=()=>`<header>${garland(Math.ceil(S.s*5/LAST))}<div><b>${NAMES[S.s]}</b><span>Paso ${S.s} de ${LAST}</span></div><div class="pts" aria-live="polite">${pts()} puntos${(S.streak||0)>=2?`<span style="display:block">Racha de ${S.streak}${S.streak>=3?", +5":""}</span>`:""}</div><button class="snd" data-a="mute" aria-pressed="${!S.mute}" aria-label="Sonido">♪</button></header>`;
+const night=()=>`<svg viewBox="0 0 420 420" aria-hidden="true"><circle cx="330" cy="70" r="34" fill="#ffe9a8"/><circle cx="318" cy="62" r="30" fill="#1b0a24"/>${[[40,60],[110,30],[190,80],[250,40],[380,150],[60,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`).join('')}<path d="M70 420V190h280v230z" fill="#2c1238"/><path d="M186 190v-34h48v34M204 173h12M210 167v12" fill="none" stroke="#a3205a" stroke-width="6"/>${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${96+c*48}" y="${222+r*48}" width="28" height="30" rx="3" fill="${r===1&&c===3?'#ffd34f':'#160719'}"/>`).join('')).join('')}<path d="M40 176q170 60 340 0" fill="none" stroke="#8a6a9a" stroke-width="3"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>{const t=i/9,x=40+340*t,y=176+120*t*(1-t)+9;return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="9" fill="${i?'#ffd34f':'#fff'}"/>`}).join('')}</svg>`;
+const home=()=>`<section class="hero"><div><h1>Las luces del apagón</h1><p>El hospital está a oscuras, el generador aguanta 100 luces y Nico escondió algo enorme en la terraza. Saca las cuentas antes de que alguien prenda el interruptor.</p><button class="go" data-a="next">Subir a la terraza</button><small>Capítulo 2, unos 25 minutos con explicaciones. Se guarda sola en este dispositivo. Tu papá recibe un aviso de tu avance.</small></div>${night()}</section>`;
+
+const warm=()=>{const i=S.w.i;
+  if(i>=WARM.length)return `${meme('Ayer: no me acuerdo de nada','Hoy: '+S.w.first+' de 3 a la primera','shock')}<h2>Lo de ayer sigue ahí</h2><p>Recordar un día después es lo que más fija la memoria. Ahora sí, a la terraza.</p><div><button class="go" data-a="next">Ver qué colgó Nico</button></div>`;
+  const q=WARM[i],ok=S.w.tried.includes(q.a),bad=S.w.tried.length&&!ok;
+  return `${i===0?chat(CHAT[1]):''}<div><h2>Tres de ayer, sin mirar</h2><p class="es">Pregunta ${i+1} de 3. Si fallas, intenta otra vez.</p></div><div class="q"><p>${q.q}</p><div class="opts">${q.o.map((o,j)=>{const t=S.w.tried.includes(j);return `<button class="opt ${t?(j===q.a?'ok':'no'):''}" data-a="warm" data-j="${j}" ${t||ok?'disabled':''}>${o}</button>`}).join('')}</div>${bad?`<div class="note" role="status"><strong>Esa no es, pero mira esto.</strong> ${EX[i]}</div>`:''}${ok?`<div class="note ok" role="status">${q.w}</div><div><button class="go" data-a="wnext">${i<2?'Siguiente':'Terminar'}</button></div>`:''}</div>`};
+
+const lesson=k=>(S.l[k]?'':chat(CHAT[k]))+learn(k,S.l[k]);
+const tasks=k=>{const T=TASKS[k],st=S.k[k],n=T.t.length;
+  if(!S.l[k+'x']&&!st.i&&!st.tries&&!st.done)S.l[k+'x']=1;
+  const path=T.t.slice(0,st.i).map((t,j)=>`<li><strong>${t.s}.</strong> ${t.q} <b>${t.o?t.o[t.a]:t.a}</b>${st.res[j]?'':' (vista)'}</li>`).join('');
+  let h=`${st.i===0&&!st.tries?chat(CHAT[k]):''}<div><h2>${T.h}</h2><p class="es">${T.es}</p></div>${T.fig()}${table(T.tb[0],T.tb[1].map((v,i)=>i===2&&st.i>0?T.t[0].a:v))}${path?`<ol class="path">${path}</ol>`:''}`;
+  if(st.i>=n)return h+`<div class="note ok" role="status"><strong>Investigación completa.</strong> ${T.sum}</div>${meme(...MEME[k])}${k===3?'<div class="note ok"><strong>Pausa de una canción.</strong> Pon la que quieras, baila y vuelve cuando se acabe. Una, no el álbum.</div>':''}<div><button class="go" data-a="next">${k===3?'Ver qué hay bajo la sábana':'Escribirle al técnico'}</button></div>`;
+  const t=T.t[st.i],bad=st.tries>0&&!st.done;
+  h+=`<div class="q"><p><span class="es">Reto ${st.i+1} de ${n}, ${t.s}</span><br>${t.q}</p>`;
+  if(t.o)h+=`<div class="opts">${t.o.map((o,j)=>{const w=st.wrong.includes(j),y=st.done&&j===t.a;return `<button class="opt ${y?'ok':w?'no':''}" data-a="tmc" data-j="${j}" ${w||st.done?'disabled':''}>${o}</button>`}).join('')}</div>`;
+  else if(!st.done)h+=`<div class="row"><input id="num" inputmode="numeric" autocomplete="off" aria-label="Tu respuesta" data-n value="${esc(st.val)}"><button class="go" data-a="chk" ${st.val.trim()?'':'disabled'}>Comprobar</button></div>`;
+  if(bad)h+=`<div class="note" role="status"><strong>Todavía no.</strong> ${t.hint}</div>${st.tries>=3?'<div><button class="quiet" data-a="sol">Ver la solución</button></div>':''}`;
+  if(st.done)h+=`${t.o?'':`<div class="mine">${st.sol?'La respuesta es':'Tu respuesta:'} <b>${t.a}</b></div>`}<div class="note ok" role="status">${st.sol?'':'<strong>Correcto.</strong> '}${t.ok}</div>${t.after?t.after():''}<div><button class="go" data-a="tnext">${st.i<n-1?'Siguiente reto':'Cerrar la investigación'}</button></div>`;
+  return h+`</div><div><button class="quiet" data-a="relearn">Ver la explicación otra vez</button></div>`};
+
+const open=i=>{const q=OPEN[i],o=S.o[i],ready=o.v===q.va&&o.n===q.na;
+  if(!o.ex&&!o.st)return (o.seen?'':chat(CHAT[6]))+learn(6,o.seen);
+  const pick=(arr,cur,ans,k)=>`<div class="chips">${arr.map((t,j)=>`<button class="opt ${cur===j?(j===ans?'ok':'no'):''}" data-a="pick" data-k="${k}" data-j="${j}" ${cur===ans?'disabled':''}>${t}</button>`).join('')}</div>`;
+  let h=`<div><h2>${q.h}</h2><p class="es">${q.es}</p></div>${figB()}<div class="q"><p>${q.q} <span class="es">[${q.m} marks]</span></p>`;
+  if(o.st===0){
+    h+=`<h3>¿Qué verbo manda aquí?</h3>${pick(q.v,o.v,q.va,'v')}${o.v===q.va?`<div class="note ok">${q.vw}</div><h3>¿Cuántas ideas o partes necesitas?</h3>${pick(q.n,o.n,q.na,'n')}`:''}${ready?`<div class="note ok">${q.nw}</div><h3><label for="ans${i}">Tu respuesta, en inglés</label></h3><textarea id="ans${i}" data-f="t">${esc(o.t)}</textarea>${o.hint?`<div class="note">${q.hint}</div>`:''}<div class="row"><button class="go" data-a="mark" ${words(o.t)<4?'disabled':''}>Corregir mi respuesta</button>${o.hint?'':'<button class="quiet" data-a="hint">Dame una pista</button>'}</div><p class="es">La pista no quita puntos. Escribe algo aunque dudes: en blanco siempre vale cero.</p>`:''}</div>${again}`;
+    return h}
+  h+=`<div class="mine">${esc(o.t)}</div></div><div class="q"><p>Ahora tú eres la profesora</p><p class="es">Marca solo lo que de verdad está escrito en tu respuesta.</p><div>${q.c.map((c,j)=>`<label class="ck"><input type="checkbox" id="k${i}-${j}" data-c="${j}" ${o.k[j]?'checked':''} ${o.st>1?'disabled':''}><span>${c}</span></label>`).join('')}</div>`;
+  if(o.st===1)return h+`<div><button class="go" data-a="score">Confirmar mis puntos</button></div></div>`;
+  const full=marks(o)===q.m;
+  h+=`<div class="note ${full?'ok':''}" role="status"><strong>${marks(o)} de ${q.m}.</strong> ${full?'Completa. Te llevas los 20 puntos extra.':'Te falta poco: arréglala y ganas 20 puntos extra.'}</div></div>`;
+  if(!full&&!o.fixed)return h+`<div class="q"><p><label for="fix${i}">Escribe la frase que faltaba</label></p><p class="es">Con tus palabras. No hace falta repetir todo.</p><textarea id="fix${i}" data-f="fix">${esc(o.fix)}</textarea><div><button class="go" data-a="fixed" ${words(o.fix)<4?'disabled':''}>Guardar mi mejora</button></div></div>`;
+  return h+`<div class="q"><p>Una respuesta que sacaría todo</p><p>${q.model}</p><p class="es">Hay otras formas correctas de decirlo.</p>${meme(...MEME[6])}<div><button class="go" data-a="next">Entregarle la explicación</button></div></div>`};
+
+const fin=()=>{const i=S.f.i;
+  if(i>=FINAL.length)return `<h2>${S.f.ok} de 5 sin mirar</h2><p>${S.f.miss.length?'Lo que fallaste vuelve en el próximo capítulo. Así es como se queda en la memoria.':'Eso ya es tuyo. En unos días te lo vuelvo a preguntar para que no se escape.'}</p><div><button class="go" data-a="next">Terminar el capítulo</button></div>`;
+  const q=FINAL[i],p=S.f.pick,done=p!==null;
+  return `<div><h2>Ahora sin ayudas</h2><p class="es">Pregunta ${i+1} de 5. Una sola oportunidad y sin volver atrás. Puedes usar papel.</p></div><div class="q"><p>${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt ${done&&j===q.a?'ok':done&&j===p?'no':''}" data-a="fin" data-j="${j}" ${done?'disabled':''}>${o}</button>`).join('')}</div>${done?`<div class="note ${p===q.a?'ok':''}" role="status">${p===q.a?'<strong>Bien.</strong> ':'<strong>Todavía no, y está bien. Vuelve en el próximo capítulo.</strong> '}${q.w}</div><div><button class="go" data-a="fnext">${i<4?'Siguiente':'Ver cómo me fue'}</button></div>`:''}</div>`};
+
+const rate=()=>{const ch=(k,a)=>`<div class="chips">${a.map(t=>`<button class="opt" aria-pressed="${S.r[k]===t}" style="${S.r[k]===t?'border-color:var(--colony);font-weight:700':''}" data-a="rate" data-k="${k}" data-v="${t}">${t}</button>`).join('')}</div>`;
+  return `<div><h2>Mural encendido. ¿Qué tal la misión?</h2><p class="es">Di la verdad: con esto se cambian las siguientes.</p></div><div class="q"><h3>¿Te entretuvo?</h3>${ch('fun',['Me aburrió','Normal','Me gustó'])}<h3>¿Cómo la sentiste?</h3>${ch('hard',['Muy fácil','Bien','Muy difícil'])}<h3>¿Qué te sirvió más?</h3>${ch('more',['Las animaciones','Los retos paso a paso','La historia'])}<h3>¿Qué materia quieres en el capítulo 3?</h3>${ch('song',['Biología','Matemáticas','Global','Inglés'])}<h3><label for="rtxt">¿Qué le cambiarías?</label></h3><textarea id="rtxt" data-r="txt">${esc(S.r.txt)}</textarea><div><button class="go" data-a="end" ${S.r.fun&&S.r.hard?'':'disabled'}>Ver mi informe</button></div></div>`};
+
+const tsum=k=>{const r=S.k[k].res;return `${r.filter(x=>x===10).length} de ${TASKS[k].t.length} a la primera, ${r.filter(x=>x===0).length} con solución vista`};
+const report=()=>`MISIÓN 2: LAS LUCES DEL APAGÓN
+Puntos: ${pts()}
+Racha más larga: ${S.best||0}
+Repaso de ayer (Biología): ${S.w.first} de 3 a la primera
+Guirnalda (patrón lineal): ${tsum(3)}
+Mural (patrón no lineal): ${tsum(5)}
+Retos que le costaron: ${[3,5].flatMap(k=>TASKS[k].t.filter((t,j)=>S.k[k].res[j]<10).map(t=>t.s+': '+t.q)).join(' / ')||'ninguno'}
+Sin mirar, al final: ${S.f.ok} de 5${S.f.miss.length?' (falló: '+S.f.miss.join(', ')+')':''}
+Tiempo desde que empezó: ${Math.max(1,Math.round((S.t1-S.t0)/60000))} min
+
+${OPEN.map((q,i)=>{const o=S.o[i];return `${q.q}\nRespuesta: ${o.t.trim()}\nPuntos: ${marks(o)} de ${q.m}${o.hint?' (con pista)':''}${o.again?' (repasó la explicación)':''}${o.fix.trim()?`\nMejora: ${o.fix.trim()}`:''}`}).join('\n\n')}
+
+Le pareció: ${S.r.fun} / ${S.r.hard}
+Le sirvió más: ${S.r.more||'sin respuesta'}
+Quiere en el capítulo 3: ${S.r.song||'sin respuesta'}
+Cambiaría: ${S.r.txt.trim()||'nada escrito'}`;
+const end=()=>{const P=pts(),rk=P>=400?'Ingeniera de luces legendaria':P>=290?'Ingeniera de luces':'Electricista con futuro';
+  return `${chat(FIN)}<div><h2>Continúa en el capítulo 3</h2></div><div><p class="score">${P}</p><h3>puntos en este capítulo</h3><p class="rank">Tu rango: ${rk}. Racha más larga: ${S.best||0}</p></div><p>Recordaste ${S.f.ok} de 5 sin mirar y sacaste ${marks(S.o[0])} de 3 en la pregunta de examen. Encontraste dos reglas y tumbaste una que no servía.</p>${(k=>k.length?`<div class="note ok"><strong>Esto ya lo sabes sin mirar:</strong><ul style="margin:8px 0 0;padding-left:20px">${k.map(q=>`<li>${q.k}</li>`).join('')}</ul></div>`:'')(FINAL.filter(q=>!S.f.miss.includes(q.k)))}${S.f.miss.length?`<div class="note"><strong>Todavía en camino:</strong> ${S.f.miss.join(', ')}. Vuelve en el capítulo 3 y ahí lo cierras.</div>`:''}<p>Ayer no sabías qué era justificar una regla. Hoy lo hiciste tú sola.</p><p class="es">Tu papá ya recibió un aviso con tus puntos. Tus respuestas van solo en el informe de abajo.</p><div class="q"><p><label for="rep">Tu informe</label></p><p class="es">Cópialo y mándaselo a tu papá por WhatsApp.</p><textarea id="rep" readonly>${esc(report())}</textarea><div class="row"><button class="go" data-a="copy">Copiar informe</button><span id="msg" role="status"></span></div></div><div><button class="quiet" data-a="reset">Empezar de nuevo</button><div id="sure" hidden class="note" style="margin-top:12px">Se borra todo lo que escribiste en este dispositivo. <button class="quiet" data-a="wipe">Sí, borrar</button></div></div>`};
+
+const draw=(up)=>{const s=S.s;
+  app.innerHTML=s===0?home():top()+`<main>${s===1?warm():s===2||s===4?lesson(s):s===3||s===5?(S.l[s]===0?learn(s-1,1):tasks(s)):s===6?open(0):s===7?fin():s===8?rate():end()}</main>`;
+  save();if(up){scrollTo(0,0);const h=app.querySelector('h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}};
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,j=+b.dataset.j,o=S.o[0],st=S.k[S.s],t=st&&TASKS[S.s].t[st.i];let up=false;const before=S.s?pts():0;
+  const right=()=>{st.done=1;st.res[st.i]=st.tries?5:10;hit(!st.tries)};
+  if(a==='mute')S.mute=!S.mute;
+  if(a==='step'){const f=b.closest('.scene'),c=SC[f.dataset.k].c,n=(+f.dataset.st+1)%c.length;f.dataset.st=n;f.querySelector('figcaption').textContent=c[n];b.textContent=n===c.length-1?'Ver otra vez':'Siguiente paso';return}
+  if(a==='next'){if(!S.t0)S.t0=Date.now();S.s++;up=true;ping(S.s)}
+  if(a==='warm'){const q=WARM[S.w.i];S.w.tried.push(j);if(j===q.a){S.w.pts+=10;if(S.w.tried.length===1)S.w.first++}hit(j===q.a&&S.w.tried.length===1)}
+  if(a==='wnext'){S.w.i++;S.w.tried=[];up=true}
+  if(a==='learned'){if(S.s===6)o.ex=o.seen=1;else if(S.s===2||S.s===4){S.l[S.s]=1;S.s++;ping(S.s)}else S.l[S.s]=1;up=true}
+  if(a==='relearn'){if(S.s===6){o.ex=0;o.again=1}else S.l[S.s]=0;up=true}
+  if(a==='chk'){const v=parseInt(st.val.replace(/[^0-9]/g,''),10);if(v===t.a)right();else{st.tries++;hit(false)}}
+  if(a==='tmc'){if(j===t.a)right();else{st.tries++;st.wrong.push(j);hit(false)}}
+  if(a==='sol'){st.done=1;st.sol=1;st.res[st.i]=0}
+  if(a==='tnext'){st.i++;st.tries=0;st.wrong=[];st.val='';st.done=0;st.sol=0;up=true}
+  if(a==='fin'){S.f.pick=j;if(j===FINAL[S.f.i].a)S.f.ok++;else S.f.miss.push(FINAL[S.f.i].k);hit(j===FINAL[S.f.i].a)}
+  if(a==='fnext'){S.f.i++;S.f.pick=null;up=true}
+  if(a==='pick'){const k=b.dataset.k,first=o[k]===null;o[k]=j;hit(first&&j===OPEN[0][k+'a'])}
+  if(a==='hint')o.hint=1;
+  if(a==='mark'){o.st=1;up=true}
+  if(a==='score')o.st=2;
+  if(a==='fixed')o.fixed=1;
+  if(a==='rate')S.r[b.dataset.k]=b.dataset.v;
+  if(a==='end'){S.t1=Date.now();S.s=9;up=true;ping(9)}
+  if(a==='reset'){document.getElementById('sure').hidden=false;return}
+  if(a==='wipe'){S=fresh();up=true}
+  if(a==='copy'){const m=document.getElementById('msg'),r=document.getElementById('rep');const bad=()=>{r.focus();r.select();m.textContent='Selecciona el texto y cópialo.'};
+    try{navigator.clipboard.writeText(r.value).then(()=>m.textContent='Informe copiado',bad)}catch{bad()}return}
+  draw(up);const won=S.s?pts()-before:0;if(won>0)cheer(won);
+  if(a==='chk'&&!st.done)app.querySelector('#num')?.focus()});
+app.addEventListener('input',e=>{const t=e.target,o=S.o[0];
+  if(t.dataset.n!==undefined){S.k[S.s].val=t.value;const b=app.querySelector('[data-a=chk]');if(b)b.disabled=!t.value.trim()}
+  if(t.dataset.f){o[t.dataset.f]=t.value;const b=app.querySelector(t.dataset.f==='t'?'[data-a=mark]':'[data-a=fixed]');if(b)b.disabled=words(t.value)<4}
+  if(t.dataset.r)S.r[t.dataset.r]=t.value;
+  if(t.dataset.c)o.k[+t.dataset.c]=t.checked;
+  save()});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.n!==undefined)app.querySelector('[data-a=chk]')?.click()});
+let s0;try{s0=JSON.parse(localStorage.getItem(KEY))}catch{}
+S=s0&&s0.k&&s0.f&&s0.o?.length===1?s0:fresh();draw();
+}
+</script>
+</body>
+</html>

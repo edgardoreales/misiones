@@ -184,7 +184,7 @@ const OPEN=[
 const LAST=9; /* 0 inicio, 1 calentar, 2 placas, 3-6 preguntas, 7 opinión, 8 informe */
 const fresh=()=>({s:0,w:{i:0,tried:[],pts:0,first:0},p:{c:{},done:0,tries:0},o:OPEN.map(()=>({v:null,n:null,t:'',st:0,k:[],fix:'',fixed:0,hint:0})),f:{i:0,pick:null,ok:0,miss:[]},r:{fun:'',hard:'',more:'',song:'',txt:''},t0:0,t1:0});
 let S;
-const ping=k=>{try{new Image().src='https://automation.quan-tek.com/webhook/juli-paso-BhDt2yUpUwow?m=1&k='+k+'&p='+pts()+'&s='+((S.f&&S.f.ok)||0)+'&t='+(S.t0?Math.min(180,Math.max(1,Math.round((Date.now()-S.t0)/60000))):0)+'&r='+Date.now()}catch{}};
+const ping=k=>{if(location.hostname==='localhost')return;try{new Image().src='https://automation.quan-tek.com/webhook/juli-paso-BhDt2yUpUwow?m=1&k='+k+'&p='+pts()+'&s='+((S.f&&S.f.ok)||0)+'&t='+(S.t0?Math.min(180,Math.max(1,Math.round((Date.now()-S.t0)/60000))):0)+'&r='+Date.now()}catch{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>({S}))};
 const marks=o=>o.k.filter(Boolean).length;
 const pts=()=>S.w.pts+(S.bonus||0)+S.f.ok*20+(S.p.done?30:0)+S.o.reduce((a,o,i)=>a+(o.st>1?marks(o)*10+(o.fixed||marks(o)===OPEN[i].m?20:0):0),0);
