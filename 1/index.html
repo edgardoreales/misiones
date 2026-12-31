@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>El hospital en alerta</title>
+<meta name="claude:search" content="A 25-minute biology study mission set in a hospital where an antibiotic has stopped working. Short explanations with step-by-step animations come before each challenge. The player warms up with five quick questions, reads petri dishes and a graph, writes four exam-style answers, marks them with a checklist and improves one, then takes a five-question recall check without help. Funny chat scenes, memes and a slow-burn romance run between the questions. Raspberry agar plates on a blush ground. Also: study game, MYP biology revision quiz, antibiotic resistance practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffeaf0,#230817);--ink:light-dark(#2c0a1c,#ffe6ee);--soft:light-dark(#73405a,#d9a3b9);
+--card:light-dark(#fff,#360f25);--line:light-dark(#e9b9ca,#6b2b4b);--agar:#a3205a;--agar2:#7c1444;
+--colony:#ffd34f;--good:light-dark(#0b6b5d,#6fe0cc);--goodbg:light-dark(#d5f5ee,#0c3f39);--fix:light-dark(#8a4b00,#ffcf7a);--fixbg:light-dark(#fff0cf,#4a2d05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,9vw,68px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,5vw,38px);font-weight:700}h3{font-size:20px;font-weight:700}
+p{margin:0;max-width:62ch}
+button,textarea{font:inherit;color:inherit}
+button{min-height:48px;border-radius:14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--colony);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.go{background:var(--agar);color:#fff;border:0;padding:12px 26px;font-weight:700;font-size:18px}
+.go{display:inline-block;text-decoration:none;line-height:24px;border-radius:14px}.go:hover{background:var(--agar2)}.go:disabled{opacity:.42;cursor:not-allowed}
+.quiet{background:none;border:2px solid var(--line);padding:9px 18px;font-weight:600}
+.hero{background:var(--agar);color:#fff;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;overflow:clip}
+.hero>div{padding:40px 20px 40px max(6vw,20px);display:grid;gap:20px;justify-items:start}
+.hero svg{width:118%;display:block}
+.hero p{font-size:19px}.hero .go{background:var(--colony);color:#2c0a1c}.hero small{font-size:15px;color:#ffdbe7}
+header{position:sticky;top:0;z-index:2;background:var(--agar);color:#fff;display:flex;align-items:center;gap:14px;padding:8px max(16px,calc(50vw - 380px))}
+header svg{width:52px;height:52px;flex:none}header b{font-family:Gabarito;font-size:18px;display:block;line-height:1.2}
+header span{font-size:15px;color:#ffdbe7}header .pts{margin-left:auto;text-align:right;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{max-width:792px;margin:auto;padding:32px 16px 72px;display:grid;gap:24px}
+.es{color:var(--soft);font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);border:2px solid var(--line);padding:12px 16px;text-align:left;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--agar)}.opt:disabled{cursor:default;color:inherit}
+.opt.ok{background:var(--goodbg);border-color:var(--good)}.opt.no{background:var(--fixbg);border-color:var(--fix);text-decoration:line-through}
+.note{border-radius:14px;padding:14px 18px;background:var(--fixbg)}.note.ok{background:var(--goodbg)}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plate{display:grid;gap:10px;align-content:start}.plate svg{width:100%;max-width:220px;margin:auto}
+.near{border-radius:50%;border:5px solid #ffd9e5;box-shadow:2px 4px 0 #4d0a2a59}.plate p{font-size:16px;text-align:center}.plate .opt{text-align:center;padding:8px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips .opt{min-width:64px;text-align:center;padding:8px 16px}
+.q{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:14px}
+.q>p:first-child{font-size:20px;font-weight:600;line-height:1.4}
+textarea{width:100%;min-height:150px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);line-height:1.5;resize:vertical}
+label.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;cursor:pointer}
+label.ck input{width:26px;height:26px;margin:0;accent-color:var(--agar)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mine{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;background:var(--bg);padding:14px}
+.graph svg{width:100%;display:block}.graph text{fill:var(--ink);font:14px Figtree,sans-serif}
+.chat{display:grid;gap:8px;justify-items:start}.chat p{background:var(--card);border-radius:4px 18px 18px 18px;padding:8px 16px;max-width:min(88%,54ch)}
+.chat p.n{justify-self:end;border-radius:18px 4px 18px 18px;background:light-dark(#ffd0de,#5e1f40)}.chat b{display:block;font-size:14px;color:light-dark(#8e1a4d,#ffb3cb)}.chat p.sys{justify-self:center;background:none;font-size:15px;color:var(--soft);text-align:center}
+.meme{background:var(--colony);color:#2c0a1c;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;padding:20px 12px 20px 22px;gap:10px;overflow:clip}
+.meme p{font:800 clamp(21px,4.6vw,28px)/1.12 Gabarito,sans-serif;text-wrap:balance}.meme p+p{margin-top:12px}.meme svg{width:150px;margin-bottom:-26px}
+@media(max-width:480px){.meme{grid-template-columns:minmax(0,1fr) 112px}.meme svg{width:118px}}
+.learn{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:16px}.learn svg{width:100%;max-width:560px;margin:auto;display:block}.learn text{fill:var(--ink);font:600 15px Figtree,sans-serif}
+.scene{margin:0;display:grid;gap:10px;justify-items:center}.scene svg{width:100%;max-width:440px}.scene figcaption{min-height:4.6em;max-width:46ch;text-align:center;font-weight:600}
+.scene text{font:700 18px Gabarito,sans-serif}.scene .dk{fill:#2c0a1c}.scene .wt{fill:#fff}
+.born,.med,.flash,.n2,.ax{opacity:0}.die,.born{transform-box:fill-box;transform-origin:center}.born{transform:scale(.2)}
+[data-st="1"] .med,[data-st="2"] .med,.sel[data-st="3"] .born{opacity:1}.sel[data-st="3"] .born{transform:none}
+.sel[data-st="2"] .die,.sel[data-st="3"] .die{opacity:0;transform:scale(.2)}
+.lock[data-st="1"] .key{transform:translateY(54px)}.lock[data-st="3"] .key{transform:translateY(27px) rotate(9deg)}.key{transform-box:fill-box;transform-origin:center}
+.lock[data-st="2"] .flash,.lock[data-st="3"] .flash,.lock[data-st="3"] .n2{opacity:1}.lock[data-st="3"] .n1{opacity:0}
+.aux[data-st="1"] .ax,.aux[data-st="2"] .ax{opacity:1;transform:translateX(-8px)}
+.b1{transform-origin:165px 140px}.b2{transform-origin:165px 98px}.b3{transform-origin:165px 56px}.aux[data-st="2"] :is(.b1,.b2,.b3){transform:rotate(15deg)}
+.wl,.wr{transform-box:fill-box;transform-origin:bottom}.osm[data-st="2"] .wl{transform:scaleY(.78)}.osm[data-st="2"] .wr{transform:scaleY(1.22)}
+.osm[data-st="1"] .h2o{transform:translateX(18px)}.osm[data-st="2"] .h2o{transform:translateX(118px)}
+.learn ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.snd{flex:none;width:44px;min-height:44px;background:none;border:0;color:#fff;font-size:22px;padding:0}.snd[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.pop{position:fixed;z-index:5;font:800 30px Gabarito,sans-serif;color:#2c0a1c;background:var(--colony);border-radius:99px;padding:2px 16px;pointer-events:none}
+.conf{position:fixed;z-index:4;top:70px;left:50%;width:10px;height:14px;border-radius:3px;pointer-events:none;opacity:0}
+.rank{font:700 22px Gabarito,sans-serif}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop 1.1s ease-out forwards}.conf{animation:conf 1s ease-out forwards}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.25);opacity:1}70%{transform:translateY(0);opacity:1}to{transform:translateY(-34px);opacity:0}}
+@keyframes conf{0%{opacity:1;transform:none}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.score{font:800 clamp(64px,16vw,112px)/.9 Gabarito;color:light-dark(var(--agar),var(--colony))}
+[hidden]{display:none!important}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr);align-content:start}.hero>svg{order:-1;width:112%;margin:-34% -6% 0}.hero>div{padding:20px 20px 36px}.hero p{font-size:18px}
+.plates{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:120px minmax(0,1fr);column-gap:16px;align-items:center}.plate svg{grid-row:span 3}.plate p{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.scene svg *{transition:transform .8s cubic-bezier(.3,.8,.3,1),opacity .6s}.zone{transition:r .9s cubic-bezier(.2,.8,.2,1)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const KEY='mision-hospital-v2';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Placa a escala: 90 mm de diámetro = 90 unidades; el disco mide 6 mm. */
+const dish=(mm,seed=1,n=300,near=0)=>{
+  let s=seed*9301+7,dots='';const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*40,r=.7+rnd()*1.1;if(d<mm/2+r)continue;
+    dots+=`<circle cx="${(50+d*Math.cos(a)).toFixed(1)}" cy="${(50+d*Math.sin(a)).toFixed(1)}" r="${r.toFixed(1)}"/>`}
+  return `<svg viewBox="${near?"24 24 52 52":"0 0 100 100"}" ${near?'class="near"':""} aria-hidden="true"><circle cx="51.5" cy="52.5" r="46" fill="#4d0a2a" opacity=".35"/><circle cx="50" cy="50" r="46" fill="#ffd9e5"/><circle cx="50" cy="50" r="43" fill="#c63a76"/><g fill="#ffd34f">${dots}</g><circle class="zone" cx="50" cy="50" r="${mm/2}" fill="#e0709f"/><circle cx="50.5" cy="50.7" r="3.2" fill="#6d1039" opacity=".5"/><circle cx="50" cy="50" r="3" fill="#fff"/><path d="M17 31A38 38 0 0 1 37 14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></svg>`};
+
+/* La Reina Beta: bacteria dramática */
+const queen=(m)=>{const eyes={calm:'<path d="M40 66q8-8 16 0M74 66q8-8 16 0" fill="none"/>',cry:'<circle cx="48" cy="64" r="6" fill="#2c0a1c"/><circle cx="82" cy="64" r="6" fill="#2c0a1c"/><path d="M46 74q-9 15 0 20q9-5 0-20M84 74q-9 15 0 20q9-5 0-20" fill="#7fd4ff" stroke="none"/>',shock:'<circle cx="48" cy="64" r="10" fill="#fff"/><circle cx="82" cy="64" r="10" fill="#fff"/><circle cx="48" cy="64" r="3" fill="#2c0a1c"/><circle cx="82" cy="64" r="3" fill="#2c0a1c"/>'}[m];
+  const mouth={calm:'<path d="M54 86q14 10 26-4" fill="none"/>',cry:'<path d="M53 92q12-13 24 0" fill="none"/>',shock:'<ellipse cx="65" cy="91" rx="7" ry="9" fill="#2c0a1c"/>'}[m];
+  return `<svg viewBox="0 0 130 140" aria-hidden="true" stroke="#2c0a1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 104q-14 8-14 24M108 104q14 8 14 24M48 120v16M82 120v16" fill="none"/><rect x="18" y="34" width="94" height="88" rx="44" fill="#a3205a"/><path d="M30 60q4-14 18-18" fill="none" stroke="#e98ab0"/><path d="M40 36l-6-26 17 12 14-18 14 18 17-12-6 26z" fill="#fff"/>${eyes}${mouth}<path d="M36 58l-7-6M94 58l7-6"/></svg>`};
+const meme=(a,b,m)=>`<div class="meme"><div><p>${a}</p><p>${b}</p></div>${queen(m)}</div>`;
+const chat=l=>`<div class="chat">${l.map(([w,t])=>w?`<p class="${w==='Nico'?'n':''}"><b>${w}</b>${t}</p>`:`<p class="sys">${t}</p>`).join('')}</div>`;
+const CHAT={
+1:[['Nico','¿Quién dejó las placas al lado de mi almuerzo?'],['Sofi','Tú dejaste tu almuerzo al lado de las placas. Es un laboratorio.'],['Nico','Les puse Feid a las bacterias. Crecen más felices.'],['Sofi','Crecen igual. El que canta peor eres tú.'],['Sofi','Hoy llega la nueva jefa de laboratorio. Compórtate.']],
+2:[['Sofi','Tres pacientes, el mismo antibiótico, y dos siguen mal.'],['Nico','Ghosting, pero de medicamento.'],['Sofi','Jefa, mira tú las placas. Él está comiendo.']],
+3:[['Nico','Le hice la gráfica al director. Le puse corazones en vez de puntos.'],['Sofi','Se los quité.'],['Nico','¿Borraste la versión con corazones?'],['Sofi','No viene al caso.']],
+4:[['Nico','¿Cómo así que antes funcionaba y ahora no? ¿Pelearon?'],['Sofi','Es biología, no una canción de Karol G.'],['Nico','Todo es una canción de Karol G si pones atención.']],
+5:[['Nico','Un periodista me dijo que soy muy carismático.'],['Sofi','¿Y qué quería?'],['Nico','Publicar que esto pasa en el mundo entero. Creo que le dije que sí.'],['Sofi','NICO.']],
+6:[['Sofi','El director nos espera en cinco minutos.'],['Nico','¿Nerviosa?'],['Sofi','Para nada.'],['Nico','Tienes la bata al revés. Igual te queda bien.']]};
+const FIN=[['','Nico y Sofi salen de la oficina del director'],['Sofi','La versión con corazones sí la guardé.'],['','Nico está escribiendo…'],['','En todos los parlantes del hospital empieza a sonar Silvestre Dangond'],['Sofi','Nico, dime que no fuiste tú.'],['','Se fue la luz en todo el hospital']];
+const MEME=[['Tú, tomando un antibiótico que no necesitabas','Yo: gracias por el entrenamiento','calm'],['Él y la proteína encajaban perfecto','Hasta que ella mutó y cambió de forma','cry'],['Los datos: un hospital','El titular: EL PLANETA ENTERO','shock'],['Resistente al antibiótico','Pero no a tu conclusión','cry']];
+
+/* Explicaciones: dibujo + ideas clave. Los ejemplos no regalan la respuesta del reto. */
+const bug=(x,y,k,c='')=>`<rect class="${c}" x="${x}" y="${y}" width="32" height="19" rx="9.5" fill="${k?'#8d1550':'#ffd34f'}" stroke="#2c0a1c" stroke-width="2"/>`;
+const dots=(a,c,f)=>a.map(([x,y])=>`<circle class="${c}" cx="${x}" cy="${y}" r="5" fill="${f}" stroke="#2c0a1c" stroke-width="1.5"/>`).join('');
+/* Animaciones por pasos: data-st cambia y el CSS mueve las piezas. */
+const SC={
+ sel:{c:['Casi todas las bacterias son susceptibles (amarillas). Una es resistente (morada) por una mutación al azar.','Llega el antibiótico (puntos azules).','Las susceptibles mueren. La resistente ni se despeina.','Sin competencia, la resistente se multiplica. Ahora casi todas son resistentes.'],
+  v:`<circle cx="170" cy="100" r="94" fill="#ffd9e5" stroke="#c63a76" stroke-width="4"/>${[[120,40],[178,30],[222,70],[96,86],[212,116],[110,132],[178,150],[150,66],[186,92]].map(([x,y])=>bug(x,y,0,'die')).join('')}${bug(146,108,1)}${[[110,60],[170,40],[214,78],[96,104],[204,128],[126,146],[176,76],[172,150]].map(([x,y])=>bug(x,y,1,'born')).join('')}${dots([[130,30],[205,54],[90,72],[248,100],[140,96],[98,158],[166,132],[222,152],[176,62]],'med','#5bc4f5')}`},
+ lock:{c:['Arriba, el DNA de la bacteria. Abajo, la proteína que se fabrica con esa receta. En amarillo, el antibiótico.','El antibiótico encaja en la proteína y la bloquea. La bacteria muere.','Mutación: cambia una letra del DNA, al azar.','La proteína sale con otra forma. El antibiótico ya no entra y la bacteria sobrevive.'],
+  v:`${['A','T','G','C','A','T'].map((l,n)=>`<g class="${n===3?'mut':''}"><rect x="${50+n*41}" y="8" width="35" height="35" rx="7" fill="${n===3?'#ffd34f':'#ffd9e5'}" stroke="#2c0a1c" stroke-width="2"/><text class="dk" x="${67+n*41}" y="32" text-anchor="middle">${l}</text></g>`).join('')}<rect class="flash" x="173" y="8" width="35" height="35" rx="7" fill="#a3205a" stroke="#2c0a1c" stroke-width="2"/><text class="flash wt" x="190" y="32" text-anchor="middle">A</text><rect x="70" y="132" width="200" height="60" rx="16" fill="#c63a76"/><path class="n1" d="M145 131v32h50v-32z" fill="var(--card)"/><path class="n2" d="M142 131q28 58 56 0z" fill="var(--card)"/><rect class="key" x="147" y="62" width="46" height="46" rx="5" fill="#ffd34f" stroke="#2c0a1c" stroke-width="2"/>`},
+ aux:{c:['La luz llega solo por la derecha.','La auxina (puntos morados) se acumula en el lado con sombra.','Ese lado se alarga más y el tallo se dobla hacia la luz.'],
+  v:`<circle cx="292" cy="44" r="24" fill="#ffd34f"/><path d="M258 56l-34 12M264 74l-28 24M256 34l-34-2" stroke="#e0a800" stroke-width="5" stroke-linecap="round"/><path d="M110 176h110l-12 22h-86z" fill="#a3205a"/><g fill="#2f8f5b"><rect x="153" y="136" width="24" height="44"/><g class="b1"><rect x="153" y="94" width="24" height="50" rx="8"/><g class="b2"><rect x="153" y="52" width="24" height="50" rx="8"/><g class="b3"><rect x="153" y="22" width="24" height="38" rx="12"/><path d="M165 30q-34-2-38-24q34 0 38 24q4-24 38-24q-4 22-38 24"/>${dots([[168,46],[160,52]],'ax','#c79bff')}</g>${dots([[171,64],[165,76],[172,88]],'ax','#c79bff')}</g>${dots([[166,106],[172,118],[167,130]],'ax','#c79bff')}</g></g>`},
+ osm:{c:['A la izquierda, solución diluida: mucha agua. A la derecha, concentrada: mucho soluto (morado).','La membrana deja pasar el agua (azul), pero no el soluto.','El agua pasa hacia el lado concentrado y ese lado sube.'],
+  v:`<rect class="wl" x="42" y="70" width="126" height="116" fill="#a9defa"/><rect class="wr" x="172" y="70" width="126" height="116" fill="#a9defa"/><path d="M40 24v164h260V24" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M170 28v156" stroke="var(--ink)" stroke-width="4" stroke-dasharray="9 8"/>${dots([[70,150],[122,164]],'','#8d1550')}${dots([[196,160],[220,130],[248,168],[274,140],[206,112],[262,112],[236,150]],'','#8d1550')}${dots([[66,118],[92,138],[112,112],[136,142],[146,112]],'h2o','#1c86d1')}`}
+};
+const scene=k=>`<figure class="scene ${k}" data-k="${k}" data-st="0"><svg viewBox="0 0 340 204" aria-hidden="true">${SC[k].v}</svg><figcaption aria-live="polite">${SC[k].c[0]}</figcaption><button class="quiet" data-a="step">Siguiente paso</button></figure>`;
+const SEL=scene('sel'),LOCK=scene('lock');
+const LEARN={
+ p:{h:'Antes de mirar las placas',svg:SEL,l:['Un <strong>antibiotic</strong> mata bacterias o frena su crecimiento. No sirve contra virus.','<strong>Susceptible</strong>: el antibiótico sí le hace daño a esa bacteria.','<strong>Resistant</strong>: esa bacteria sobrevive aunque haya antibiótico.','En una misma infección puede haber de las dos. Avanza la animación: ¿quién queda al final?']},
+ 0:{h:'Cómo se cuenta una relación',l:['Una gráfica compara dos variables. La de abajo suele ser la que cambia primero; la del lado, la que responde.','Una <strong>relationship</strong> dice cómo se mueven juntas. No es definir cada palabra.','Ejemplo con otra cosa: “As temperature increases, ice cream sales increase.” Nombra las dos y dice hacia dónde va cada una.','Que suban juntas no prueba por sí solo que una cause la otra.']},
+ 1:{h:'La historia de una mutación',svg:LOCK,l:['El <strong>DNA</strong> es la receta. Con ella la célula fabrica <strong>proteins</strong>, y la forma de cada proteína importa: es como una cerradura.','Una <strong>mutation</strong> es un cambio al azar en esa receta. A veces no pasa nada; a veces la proteína sale con otra forma.','Muchos antibióticos funcionan como una llave: necesitan encajar en una proteína de la bacteria.','Ojo: la bacteria no muta porque quiera defenderse ni porque se acostumbre. La mutación ocurre al azar y el antibiótico deja vivas a las que ya la tenían.']},
+ 2:{h:'Cuándo puedes decir «todo el mundo»',l:['Una <strong>sample</strong> es el grupo que mediste. La <strong>population</strong> es el grupo del que quieres hablar.','La muestra debe ser grande y parecida al grupo completo. Eso es ser <strong>representative</strong>.','Ejemplo: en tu salón casi todos oyen a Feid. ¿Puedes decir que es el favorito de toda Colombia? Solo preguntaste en un salón, y otras ciudades y edades pueden oír otra cosa.']},
+ 3:{h:'Cómo se arma un «discuss»',svg:SEL,l:['Primero un lado, después el otro y al final tu decisión con un <strong>because</strong>.','Usar mucho un antibiótico mata a las susceptibles y deja espacio a las resistentes. Eso se llama <strong>natural selection</strong>.','Pero un antibiótico que todavía funciona también cura gente.','Ejemplo de estructura con otro tema: “Phones help us communicate. However, they distract us. In conclusion, schools should limit them because…”']}
+};
+const learn=(k,seen)=>{const e=LEARN[k];return `<section class="learn"><h2>${e.h}</h2>${e.svg||''}<ul>${e.l.map(t=>`<li>${t}</li>`).join('')}</ul><div><button class="go" data-a="learned">${seen?'Volver al reto':'Ya lo entendí, vamos al reto'}</button></div></section>`};
+const again='<div><button class="quiet" data-a="relearn">Ver la explicación otra vez</button></div>';
+const EX=['El estómago tiene células con trabajos distintos. Las <strong>goblet cells</strong> hacen moco que protege. Las <strong>parietal cells</strong> hacen ácido. Las <strong>chief cells</strong> hacen la enzima que digiere proteína: la pepsina.','La comida pasa por cuatro momentos: <strong>ingestion</strong> (entra), <strong>digestion</strong> (se rompe en partes pequeñas), <strong>absorption</strong> (pasa a la sangre) y <strong>egestion</strong> (sale lo que no se digirió).','<strong>Auxin</strong> es una hormona que hace alargar las células del tallo. Con luz de un solo lado, se acumula en el lado con sombra. Ese lado crece más y empuja el tallo hacia la luz: <strong>phototropism</strong>.','De mayor a menor: 1 m = 1000 mm, y 1 mm = 1000 <strong>µm</strong>. El símbolo µ se lee «micro». Las células se miden en µm porque en mm darían números muy pequeños.','La <strong>partially permeable membrane</strong> es un colador: deja pasar agua, pero no el soluto. El agua se mueve desde donde hay más agua (solución diluida) hacia donde hay menos (solución concentrada).'];
+
+const WARM=[
+ {q:'Which cells in the stomach lining produce pepsin?',o:['Goblet cells','Chief cells','Parietal cells'],a:1,w:'Chief cells make pepsin. Parietal cells make the acid. Truco: the chief gives the order to digest protein.'},
+ {q:'What is egestion?',o:['Absorbing nutrients through the villi','Breaking food down with enzymes','Removing undigested food as faeces'],a:2,w:'Egestion is getting rid of what was never digested. The exit, not the absorption.'},
+ {q:'A plant bends towards the light. Where does auxin build up?',o:['On the shaded side','On the sunny side','Only in the roots'],a:0,w:'Auxin collects on the shaded side. Those cells grow longer, so the shoot bends towards the light.'},
+ {q:'A cell is 95 µm wide. What does µm mean?',o:['Microcentimetres','Micrometres','Millimetres'],a:1,w:'µm is micrometres. There are 1000 µm in 1 mm. A right number with a wrong unit can lose the mark.'},
+ {q:'In osmosis, water moves across a partially permeable membrane…',o:['from the dilute solution to the more concentrated one','from the concentrated solution to the more dilute one','in no particular direction overall'],a:0,w:'Water goes to where there is more solute. Dilute means lots of water, so water leaves from there.'}
+];
+const FINAL=[
+ {k:'resistant vs susceptible',q:'A bacterium survives a dose of antibiotic that kills the others around it. That bacterium is…',o:['susceptible','resistant','immune'],a:1,w:'Resistant: sobrevive al antibiótico. «Immune» se usa para personas, no para bacterias.'},
+ {k:'mutación y proteína',q:'Why can a mutation stop an antibiotic from working?',o:['The bacterium learns to avoid the antibiotic','The antibiotic gets weaker every time it is used','The protein that the antibiotic targets changes shape'],a:2,w:'La mutación cambia el DNA, y con él la forma de la proteína. El antibiótico ya no encaja. La bacteria no aprende nada: fue al azar.'},
+ {k:'relación entre variables',q:'Which sentence states a relationship?',o:['Photosynthesis is how plants make their food','As light intensity increases, the rate of photosynthesis increases','Light intensity was measured in lux'],a:1,w:'Una relación nombra las dos variables y dice cómo cambian juntas. Las otras dos son una definición y un dato.'},
+ {k:'muestra representativa',q:'In one school, 80% of students walk to school. Why can we not say that 80% of all students in the country walk?',o:['Because 80% is too high to be true','Because surveys are never reliable','Because one school is a small sample and other places may be different'],a:2,w:'Una sola escuela es una muestra pequeña y puede no parecerse al resto del país.'},
+ {k:'cómo responder un discuss',q:'A “discuss” question is worth 4 marks. What should your answer include?',o:['Both sides and a conclusion with a reason','A definition of every key word','Only the side you agree with, in detail'],a:0,w:'Discuss: un lado, el otro, y tu decisión con un because.'}
+];
+const PL=[{n:'Patient A',mm:22,t:'22 mm clear zone',a:'S'},{n:'Patient B',mm:6,t:'No clear zone',a:'R'},{n:'Patient C',mm:10,t:'10 mm clear zone',a:'R'}];
+const OPEN=[
+ {h:'La gráfica del director',es:'El director te muestra datos de cinco hospitales.',graph:1,
+  q:'State the relationship between antibiotic use and the percentage of resistant bacteria.',m:1,
+  v:['Define','State','Discuss'],va:1,vw:'State: di la respuesta directa, sin explicar el porqué.',n:[1,2,3],na:0,nw:'Una sola relación, pero tiene que nombrar las dos variables.',
+  hint:'Start with: “As antibiotic use increases, …”',
+  c:['I say how both variables change together (as one increases, the other increases).'],
+  model:'As antibiotic use increases, the percentage of resistant bacteria also increases.'},
+ {h:'Qué pasó dentro de la bacteria',es:'Una enfermera pregunta cómo pudo cambiar tanto una bacteria.',
+  q:'Explain how a mutation can make a bacterium resistant to an antibiotic.',m:3,
+  v:['Explain','List','State'],va:0,vw:'Explain: cuenta qué pasa y por qué. Necesitas una cadena de causas.',n:[1,2,3],na:2,nw:'Vale 3 puntos, así que busca 3 ideas conectadas.',
+  hint:'Follow the chain: DNA, then protein, then the antibiotic. Use “because” or “so”.',
+  c:['The mutation changes the DNA of the bacterium.','So the shape of the protein that the antibiotic attacks changes.','So the antibiotic can no longer bind or work, and the bacterium survives.'],
+  model:'A mutation changes the bacterium’s DNA. Because of this, the protein that the antibiotic attacks has a different shape. The antibiotic can no longer bind to it, so the bacterium survives and reproduces.'},
+ {h:'Un titular peligroso',es:'Un periodista quiere publicar: “This is happening all over the world”. Solo tiene los datos de tu hospital.',
+  q:'Suggest why scientists should be cautious about drawing global conclusions from the data of one hospital.',m:2,
+  v:['Calculate','Describe','Suggest'],va:2,vw:'Suggest: propone una razón posible usando lo que sabes.',n:[1,2,3],na:1,nw:'Vale 2 puntos: da la razón y explica por qué importa.',
+  hint:'Think about the sample. Is one hospital like every hospital in the world?',
+  c:['One hospital is a small sample, or it does not represent the whole world.','Other places can be different (antibiotic use, bacteria, patients), so the result may not be the same there.'],
+  model:'One hospital is a small sample that does not represent the whole world. Other regions may use antibiotics differently or have different bacteria, so their level of resistance may not be the same.'},
+ {h:'La decisión final',es:'El director espera tu recomendación. Ojo: aquí se pierden puntos por dejar una parte sin responder.',
+  q:'Discuss whether the hospital should stop using this antibiotic completely. Include one advantage, one disadvantage and a conclusion with a reason.',m:4,
+  v:['Discuss','Identify','Measure'],va:0,vw:'Discuss: muestra los dos lados y después decide.',n:[1,2,3],na:2,nw:'Tres partes: advantage, disadvantage y conclusion. La conclusión lleva una razón, por eso son 4 puntos.',
+  hint:'Three short paragraphs: “One advantage is…”, “However…”, “In conclusion… because…”. Remember that Patient A’s bacteria were susceptible.',
+  c:['I give one advantage of stopping.','I give one disadvantage of stopping.','I write a clear conclusion: yes, no or only in some cases.','I give a reason for my conclusion.'],
+  model:'One advantage of stopping is that fewer resistant bacteria would be selected. However, patients like A, whose bacteria are susceptible, would lose a treatment that works. In conclusion, the hospital should not stop completely. It should test each patient first, because the antibiotic still works on susceptible bacteria.'}
+];
+const LAST=9; /* 0 inicio, 1 calentar, 2 placas, 3-6 preguntas, 7 opinión, 8 informe */
+const fresh=()=>({s:0,w:{i:0,tried:[],pts:0,first:0},p:{c:{},done:0,tries:0},o:OPEN.map(()=>({v:null,n:null,t:'',st:0,k:[],fix:'',fixed:0,hint:0})),f:{i:0,pick:null,ok:0,miss:[]},r:{fun:'',hard:'',more:'',song:'',txt:''},t0:0,t1:0});
+let S;
+const ping=k=>{try{new Image().src='https://automation.quan-tek.com/webhook/juli-paso-BhDt2yUpUwow?m=1&k='+k+'&p='+pts()+'&s='+((S.f&&S.f.ok)||0)+'&t='+(S.t0?Math.min(180,Math.max(1,Math.round((Date.now()-S.t0)/60000))):0)+'&r='+Date.now()}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>({S}))};
+const marks=o=>o.k.filter(Boolean).length;
+const pts=()=>S.w.pts+(S.bonus||0)+S.f.ok*20+(S.p.done?30:0)+S.o.reduce((a,o,i)=>a+(o.st>1?marks(o)*10+(o.fixed||marks(o)===OPEN[i].m?20:0):0),0);
+const hit=ok=>{if(ok){S.streak=(S.streak||0)+1;S.best=Math.max(S.best||0,S.streak);if(S.streak>=3)S.bonus=(S.bonus||0)+5}else S.streak=0};
+let ac;
+const cheer=n=>{const b=app.querySelector('.pts')?.getBoundingClientRect();if(!b)return;
+  const e=document.createElement('div');e.className='pop';e.textContent='+'+n;e.style.top=b.bottom+6+'px';e.style.right='12px';document.body.append(e);setTimeout(()=>e.remove(),1200);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<16;i++){const c=document.createElement('i');c.className='conf';c.style.background=['#ffd34f','#fff','#ff8fb6','#6fe0cc'][i%4];c.style.setProperty('--x',(Math.random()*300-150|0)+'px');c.style.setProperty('--y',(Math.random()*220+40|0)+'px');c.style.setProperty('--r',(Math.random()*720|0)+'deg');document.body.append(c);setTimeout(()=>c.remove(),1100)}
+  if(!S.mute)try{ac??=new AudioContext();[660,880,(S.streak||0)>=3?1175:0].filter(Boolean).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch{}};
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+const app=document.getElementById('app');
+const NAMES=['','Calentamiento','Las placas','La gráfica','La mutación','El titular','La decisión','Sin mirar','Tu opinión','Informe'];
+
+const top=()=>`<header>${dish(6+S.s*8.5,3,150)}<div><b>${NAMES[S.s]}</b><span>Paso ${S.s} de ${LAST}</span></div><div class="pts" aria-live="polite">${pts()} puntos${(S.streak||0)>=2?`<span style="display:block">Racha de ${S.streak}${S.streak>=3?", +5":""}</span>`:""}</div><button class="snd" data-a="mute" aria-pressed="${!S.mute}" aria-label="Sonido">♪</button></header>`;
+
+const home=()=>`<section class="hero"><div><h1>El hospital en alerta</h1><p>Una bacteria dramática, tres pacientes y dos residentes que juran que no se gustan. Eres la nueva jefa del laboratorio. Resuelve el caso y entérate de todo.</p><button class="go" data-a="next">Entrar al laboratorio</button><small>Capítulo 1, unos 25 minutos con explicaciones. Se guarda sola en este dispositivo. Las preguntas están en inglés, como en el examen.</small></div>${dish(24,5,420)}</section>`;
+
+const warm=()=>{const i=S.w.i;
+  if(i>=WARM.length)return `${meme('Yo: hago una pregunta y ya','También yo: cinco seguidas','shock')}<h2>${S.w.first} de 5 a la primera</h2><p>Las que corregiste también cuentan. Ya puedes ver las placas de los pacientes.</p><div><button class="go" data-a="next">Ver las placas</button></div>`;
+  const q=WARM[i],ok=S.w.tried.includes(q.a),bad=S.w.tried.length&&!ok;
+  return `${i===0?chat(CHAT[1]):''}<div><h2>Cinco rápidas para entrar en calor</h2><p class="es">Pregunta ${i+1} de 5. Si fallas, intenta otra vez.</p></div><div class="q"><p>${q.q}</p><div class="opts">${q.o.map((o,j)=>{const t=S.w.tried.includes(j);return `<button class="opt ${t?(j===q.a?'ok':'no'):''}" data-a="warm" data-j="${j}" ${t||ok?'disabled':''}>${o}</button>`}).join('')}</div>${!ok&&(bad||S.w.help)?`<div class="note" role="status">${bad?'<strong>Esa no es, pero mira esto.</strong> ':''}${EX[i]}</div>${i===2?scene('aux'):i===4?scene('osm'):''}`:''}${!ok&&!bad&&!S.w.help?'<div><button class="quiet" data-a="whelp">No lo he visto, explícamelo</button></div>':''}${ok?`<div class="note ok" role="status">${q.w}</div><div><button class="go" data-a="wnext">${i<4?'Siguiente':'Terminar'}</button></div>`:''}</div>`};
+
+const plates=()=>{const all=PL.every((p,i)=>S.p.c[i]),d=S.p.done;
+  if(!S.p.ex&&!d)return chat(CHAT[2])+learn('p',S.p.seen);
+  return `<div><h2>¿A quién le sirve el antibiótico?</h2><p class="es">El disco blanco tiene antibiótico. Los puntos amarillos son bacterias. Si alrededor del disco no crece nada, el antibiótico funcionó.</p></div><p><strong>Lab rule for this case:</strong> a clear zone of 15 mm or more means susceptible. 12 mm or less means resistant.</p><div class="plates">${PL.map((p,i)=>`<div class="plate">${dish(p.mm,i+11,420,1)}<h3>${p.n}</h3><p>${p.t}</p><div class="opts">${[['S','Susceptible'],['R','Resistant']].map(([k,t])=>`<button class="opt ${d&&S.p.c[i]===k?'ok':''}" aria-pressed="${S.p.c[i]===k}" style="${!d&&S.p.c[i]===k?'border-color:var(--agar);background:var(--bg);font-weight:700':''}" data-a="plate" data-i="${i}" data-k="${k}" ${d?'disabled':''}>${t}</button>`).join('')}</div></div>`).join('')}</div>${d?`<div class="note ok" role="status">Exacto. A is susceptible; B and C are resistant. Fíjate en C: hay una zona pequeña, pero no alcanza. Resistant no significa que el paciente sea resistente, sino la bacteria.</div>${meme('El antibiótico, dándolo todo','La bacteria del Patient B: ¿ya empezó?','calm')}<div><button class="go" data-a="next">Llevar los resultados al director</button></div>`:`${S.p.tries&&!all?'':S.p.tries?'<div class="note" role="status">Alguna no cuadra. Compara cada medida con la regla del laboratorio.</div>':''}<div><button class="go" data-a="pcheck" ${all?'':'disabled'}>Comprobar</button></div>${again}`}`};
+
+const D=[[5,8],[10,14],[15,23],[20,31],[25,42]];
+const graph=()=>{const x=v=>56+v*17.6,y=v=>232-v*4.2;
+  return `<div class="graph"><svg viewBox="0 0 520 290" role="img" aria-label="Scatter graph. Antibiotic use 5, 10, 15, 20, 25 doses per 100 patients per day. Resistant bacteria 8, 14, 23, 31, 42 percent."><text x="4" y="18">Resistant bacteria (%)</text>${[0,10,20,30,40].map(v=>`<path d="M56 ${y(v)}H510" stroke="var(--line)"/><text x="46" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')}${[0,5,10,15,20,25].map(v=>`<text x="${x(v)}" y="254" text-anchor="middle">${v}</text>`).join('')}<text x="283" y="280" text-anchor="middle">Antibiotic use (doses per 100 patients per day)</text>${D.map(([a,b])=>`<circle cx="${x(a)}" cy="${y(b)}" r="8" fill="light-dark(#a3205a,#ffd34f)"/>`).join('')}</svg><p class="es">Datos inventados para esta misión.</p></div>`};
+
+const open=i=>{const q=OPEN[i],o=S.o[i],ready=o.v===q.va&&o.n===q.na;
+  if(!o.ex&&!o.st)return (o.seen?'':chat(CHAT[i+3]))+learn(i,o.seen);
+  const pick=(arr,cur,ans,k)=>`<div class="chips">${arr.map((t,j)=>`<button class="opt ${cur===j?(j===ans?'ok':'no'):''}" data-a="pick" data-k="${k}" data-j="${j}" ${cur===ans?'disabled':''}>${t}</button>`).join('')}</div>`;
+  let h=`<div><h2>${q.h}</h2><p class="es">${q.es}</p></div>${q.graph?graph():''}<div class="q"><p>${q.q} <span class="es">[${q.m} ${q.m>1?'marks':'mark'}]</span></p>`;
+  if(o.st===0){
+    h+=`<h3>¿Qué verbo manda aquí?</h3>${pick(q.v,o.v,q.va,'v')}${o.v===q.va?`<div class="note ok">${q.vw}</div><h3>¿Cuántas ideas o partes necesitas?</h3>${pick(q.n,o.n,q.na,'n')}`:''}${ready?`<div class="note ok">${q.nw}</div><h3><label for="ans${i}">Tu respuesta, en inglés</label></h3><textarea id="ans${i}" data-f="t">${esc(o.t)}</textarea>${o.hint?`<div class="note">${q.hint}</div>`:''}<div class="row"><button class="go" data-a="mark" ${words(o.t)<4?'disabled':''}>Corregir mi respuesta</button>${o.hint?'':'<button class="quiet" data-a="hint">Dame una pista</button>'}</div><p class="es">La pista no quita puntos. Escribe algo aunque dudes: en blanco siempre vale cero.</p>`:''}</div>${again}`;
+    return h}
+  h+=`<div class="mine">${esc(o.t)}</div></div><div class="q"><p>Ahora tú eres la profesora</p><p class="es">Marca solo lo que de verdad está escrito en tu respuesta.</p><div>${q.c.map((c,j)=>`<label class="ck"><input type="checkbox" id="k${i}-${j}" data-c="${j}" ${o.k[j]?'checked':''} ${o.st>1?'disabled':''}><span>${c}</span></label>`).join('')}</div>`;
+  if(o.st===1)return h+`<div><button class="go" data-a="score">Confirmar mis puntos</button></div></div>`;
+  const full=marks(o)===q.m;
+  h+=`<div class="note ${full?'ok':''}" role="status"><strong>${marks(o)} de ${q.m}.</strong> ${full?'Completa. Te llevas los 20 puntos extra.':'Te falta poco: arréglala y ganas 20 puntos extra.'}</div></div>`;
+  if(!full&&!o.fixed)return h+`<div class="q"><p><label for="fix${i}">Escribe la frase que faltaba</label></p><p class="es">Con tus palabras. No hace falta repetir todo.</p><textarea id="fix${i}" data-f="fix">${esc(o.fix)}</textarea><div><button class="go" data-a="fixed" ${words(o.fix)<4?'disabled':''}>Guardar mi mejora</button></div></div>`;
+  return h+`<div class="q"><p>Una respuesta que sacaría todo</p><p>${q.model}</p><p class="es">Hay otras formas correctas de decirlo.</p>${meme(...MEME[i])}${i===1?'<div class="note ok"><strong>Pausa de una canción.</strong> Pon la que quieras, baila y vuelve cuando se acabe. Una, no el álbum.</div>':''}<div><button class="go" data-a="next">${i<3?'Seguir con el caso':'Cerrar el caso'}</button></div></div>`};
+
+const fin=()=>{const i=S.f.i;
+  if(i>=FINAL.length)return `<h2>${S.f.ok} de 5 sin mirar</h2><p>${S.f.miss.length?'Lo que fallaste vuelve en el próximo capítulo. Así es como se queda en la memoria.':'Eso ya es tuyo. En unos días te lo vuelvo a preguntar para que no se escape.'}</p><div><button class="go" data-a="next">Terminar el capítulo</button></div>`;
+  const q=FINAL[i],p=S.f.pick,done=p!==null;
+  return `<div><h2>Ahora sin ayudas</h2><p class="es">Pregunta ${i+1} de 5. Una sola oportunidad y sin volver atrás. Lo que recuerdes sin mirar es lo que ya aprendiste.</p></div><div class="q"><p>${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt ${done&&j===q.a?'ok':done&&j===p?'no':''}" data-a="fin" data-j="${j}" ${done?'disabled':''}>${o}</button>`).join('')}</div>${done?`<div class="note ${p===q.a?'ok':''}" role="status">${p===q.a?'<strong>Bien.</strong> ':'<strong>Todavía no, y está bien. Vuelve en el próximo capítulo.</strong> '}${q.w}</div><div><button class="go" data-a="fnext">${i<4?'Siguiente':'Ver cómo me fue'}</button></div>`:''}</div>`};
+
+const rate=()=>{const ch=(k,a)=>`<div class="chips">${a.map(t=>`<button class="opt" aria-pressed="${S.r[k]===t}" style="${S.r[k]===t?'border-color:var(--agar);font-weight:700':''}" data-a="rate" data-k="${k}" data-v="${t}">${t}</button>`).join('')}</div>`;
+  return `<div><h2>Caso cerrado. ¿Qué tal la misión?</h2><p class="es">Di la verdad: con esto se cambian las siguientes.</p></div><div class="q"><h3>¿Te entretuvo?</h3>${ch('fun',['Me aburrió','Normal','Me gustó'])}<h3>¿Cómo la sentiste?</h3>${ch('hard',['Muy fácil','Bien','Muy difícil'])}<h3>¿Qué quieres más en el capítulo 2?</h3>${ch('more',['Romance','Chistes','Misterio'])}<h3>¿Quién pone la música en el capítulo 2?</h3>${ch('song',['Feid','Karol G','Bad Bunny','Silvestre Dangond','Calvin Harris'])}<h3><label for="rtxt">¿Qué le cambiarías?</label></h3><textarea id="rtxt" data-r="txt">${esc(S.r.txt)}</textarea><div><button class="go" data-a="end" ${S.r.fun&&S.r.hard?'':'disabled'}>Ver mi informe</button></div></div>`};
+
+const total=()=>S.o.reduce((a,o)=>a+marks(o),0);
+const report=()=>`MISIÓN 1: EL HOSPITAL EN ALERTA
+Puntos: ${pts()}
+Racha más larga: ${S.best||0}
+Calentamiento: ${S.w.first} de 5 a la primera
+Pidió explicación en: ${(S.w.asked||[]).map(i=>WARM[i].q).join(' / ')||'ninguna'}
+Placas: ${S.p.tries} intento(s)
+Preguntas: ${total()} de 10 (autocorregidas)
+Sin mirar, al final: ${S.f.ok} de 5${S.f.miss.length?' (falló: '+S.f.miss.join(', ')+')':''}
+Tiempo desde que empezó: ${Math.max(1,Math.round((S.t1-S.t0)/60000))} min
+
+${OPEN.map((q,i)=>{const o=S.o[i];return `${i+1}. ${q.q}\nRespuesta: ${o.t.trim()}\nPuntos: ${marks(o)} de ${q.m}${o.hint?' (con pista)':''}${o.again?' (repasó la explicación)':''}${o.fix.trim()?`\nMejora: ${o.fix.trim()}`:''}`}).join('\n\n')}
+
+Le pareció: ${S.r.fun} / ${S.r.hard}
+Quiere más: ${S.r.more||'sin respuesta'}
+Música: ${S.r.song||'sin respuesta'}
+Cambiaría: ${S.r.txt.trim()||'nada escrito'}`;
+const end=()=>{const P=pts(),rk=P>=380?'Jefa de laboratorio legendaria':P>=280?'Jefa de laboratorio':'Residente con futuro';const low=OPEN.map((q,i)=>[q.h,q.m-marks(S.o[i])]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];
+  return `${chat(FIN)}<div><h2>Continúa en el capítulo 2</h2></div><div><p class="score">${pts()}</p><h3>puntos en este capítulo</h3><p class="rank">Tu rango: ${rk}. Racha más larga: ${S.best||0}</p><p class="es">Este es tu récord a batir en el capítulo 2.</p></div><p>Recordaste ${S.f.ok} de 5 sin mirar y sacaste ${total()} de 10 en las preguntas de examen. ${low?`La que más te costó fue «${low[0]}», y ya la mejoraste.`:'No dejaste ningún punto en la mesa.'}</p>${(k=>k.length?`<div class="note ok"><strong>Esto ya lo sabes sin mirar:</strong><ul style="margin:8px 0 0;padding-left:20px">${k.map(q=>`<li>${q.k}</li>`).join('')}</ul></div>`:'')(FINAL.filter(q=>!S.f.miss.includes(q.k)))}${S.f.miss.length?`<div class="note"><strong>Todavía en camino:</strong> ${S.f.miss.join(', ')}. Vuelve en el capítulo 2 y ahí lo cierras.</div>`:''}<p>Nadie nace sabiendo esto. Lo sacaste tú, pregunta por pregunta.</p><p class="es">Tu papá ya recibió un aviso con tus puntos. Tus respuestas van solo en el informe de abajo.</p><div class="q"><p>Comparte tu informe</p><p class="es">Incluye tus respuestas, tus puntos y tu opinión. Cópialo y pégaselo a tu papá por WhatsApp para preparar la siguiente misión.</p><div class="row"><button class="go" data-a="copy">Copiar informe</button><span id="msg" role="status"></span></div><textarea id="rep" readonly aria-label="Informe">${esc(report())}</textarea></div><div><button class="quiet" data-a="reset">Empezar de nuevo</button> <span id="sure" hidden>Se borran tus respuestas. <button class="quiet" data-a="wipe">Sí, borrar</button></span></div>`};
+
+const draw=(up)=>{const s=S.s;
+  app.innerHTML=s===0?home():top()+`<main>${s===1?warm():s===2?plates():s<7?open(s-3):s===7?fin():s===8?rate():end()}</main>`;
+  save();if(up){scrollTo(0,0);const h=app.querySelector('h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}};
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,j=+b.dataset.j,o=S.o[S.s-3];let up=false;const before=S.s?pts():0;
+  if(a==='mute')S.mute=!S.mute;
+  if(a==='step'){const f=b.closest('.scene'),c=SC[f.dataset.k].c,n=(+f.dataset.st+1)%c.length;f.dataset.st=n;f.querySelector('figcaption').textContent=c[n];b.textContent=n===c.length-1?'Ver otra vez':'Siguiente paso';return}
+  if(a==='next'){if(!S.t0)S.t0=Date.now();S.s++;up=true;ping(S.s)}
+  if(a==='warm'){const q=WARM[S.w.i];S.w.tried.push(j);if(j===q.a){S.w.pts+=10;if(S.w.tried.length===1&&!S.w.help)S.w.first++}hit(j===q.a&&S.w.tried.length===1)}
+  if(a==='whelp'){S.w.help=1;(S.w.asked??=[]).push(S.w.i)}
+  if(a==='learned'){if(S.s===2)S.p.ex=S.p.seen=1;else o.ex=o.seen=1;up=true}
+  if(a==='relearn'){if(S.s===2)S.p.ex=0;else{o.ex=0;o.again=1}up=true}
+  if(a==='fin'){S.f.pick=j;if(j===FINAL[S.f.i].a)S.f.ok++;else S.f.miss.push(FINAL[S.f.i].k);hit(j===FINAL[S.f.i].a)}
+  if(a==='fnext'){S.f.i++;S.f.pick=null;up=true}
+  if(a==='wnext'){S.w.i++;S.w.tried=[];S.w.help=0;up=true}
+  if(a==='plate'){S.p.c[b.dataset.i]=b.dataset.k;}
+  if(a==='pcheck'){S.p.tries++;if(PL.every((p,i)=>S.p.c[i]===p.a))S.p.done=1;hit(S.p.done&&S.p.tries===1)}
+  if(a==='pick'){const k=b.dataset.k,first=o[k]===null;o[k]=j;hit(first&&j===OPEN[S.s-3][k+'a'])}
+  if(a==='hint')o.hint=1;
+  if(a==='mark'){o.st=1;up=true}
+  if(a==='score')o.st=2;
+  if(a==='fixed')o.fixed=1;
+  if(a==='rate')S.r[b.dataset.k]=b.dataset.v;
+  if(a==='end'){S.t1=Date.now();S.s=9;up=true;ping(9)}
+  if(a==='reset'){document.getElementById('sure').hidden=false;return}
+  if(a==='wipe'){S=fresh();up=true}
+  if(a==='copy'){const m=document.getElementById('msg'),r=document.getElementById('rep');const bad=()=>{r.focus();r.select();m.textContent='Selecciona el texto y cópialo.'};
+    try{navigator.clipboard.writeText(r.value).then(()=>m.textContent='Informe copiado',bad)}catch{bad()}return}
+  draw(up);const won=S.s?pts()-before:0;if(won>0)cheer(won)});
+app.addEventListener('input',e=>{const t=e.target,o=S.o[S.s-3];
+  if(t.dataset.f){o[t.dataset.f]=t.value;const b=app.querySelector(t.dataset.f==='t'?'[data-a=mark]':'[data-a=fixed]');if(b)b.disabled=words(t.value)<4}
+  if(t.dataset.r)S.r[t.dataset.r]=t.value;
+  if(t.dataset.c)o.k[+t.dataset.c]=t.checked;
+  save()});
+
+const start=d=>{let s=d?.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}S=s&&s.o?.length===4&&s.f?s:fresh();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
