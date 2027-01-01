@@ -81,7 +81,8 @@ const cc=k=>cc0(P,k);
 const save=()=>BK.store(P);
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const mark=d=>day(P,d);
-const streak=()=>{let n=0,t=dayN(today());const set=new Set(P.days.map(dayN));if(!set.has(t))t--;while(set.has(t)){n++;t--}return n};
+/* Un día de descanso cada 7 no rompe la racha; solo cuentan los días que sí estudió. */
+const streak=()=>{const t=dayN(today());let n=0,a=null,r=-99;for(const d of[...new Set(P.days.map(dayN))].filter(x=>x<=t).sort((x,y)=>x-y)){const g=a===null?99:d-a;if(g===1)n++;else if(g===2&&d-1-r>=7){n++;r=d-1}else{n=1;r=-99}a=d}if(a===null)return 0;return t-a<=1||t-a===2&&t-1-r>=7?n:0};
 const level=()=>Math.floor(P.xp/150);
 /* Lo que hizo en los capítulos (mismo dispositivo) entra al perfil una sola vez. */
 const M1={'resistant vs susceptible':'resist','mutación y proteína':'mutac','relación entre variables':'relac','muestra representativa':'muestra','cómo responder un discuss':'verbos'};
@@ -113,10 +114,10 @@ const app=document.getElementById('app');
 const dots=lv=>`<svg viewBox="0 0 58 18" role="img" aria-label="Nivel ${lv} de 3">${[0,1,2].map(i=>`<circle cx="${9+i*20}" cy="9" r="7" fill="${i<lv?'#ffd34f':'#4a1f3a'}"/>`).join('')}</svg>`;
 const sky=n=>`<div class="sky"><svg viewBox="0 0 760 130" aria-hidden="true"><circle cx="690" cy="40" r="26" fill="#ffe9a8"/><circle cx="680" cy="33" r="23" fill="#1b0a24"/>${[[60,30],[180,16],[300,44],[430,20],[560,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`).join('')}<path d="M10 58q370 90 740 0" fill="none" stroke="#8a6a9a" stroke-width="3"/>${[0,1,2,3,4,5,6].map(i=>{const t=(i+.5)/7,x=10+740*t,y=58+180*t*(1-t)+12;return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="13" fill="${i<n?'#ffd34f':'#4a1f3a'}"/>`}).join('')}</svg></div>`;
 const home=()=>{const cp=caps(),nx=cp.find(c=>c.st===1)||cp.find(c=>!c.st),st=streak(),lv=level(),into=P.xp%150,seen=Object.keys(C).filter(k=>P.c[k]&&(P.c[k].ok+P.c[k].no)>0);
-  const did=P.days.includes(today());
-  return `${sky(Math.min(7,st))}<main><div class="hello"><h1>La terraza</h1><p>${P.rounds||cp.some(c=>c.st)?(did?'Hoy ya sumaste. Si quieres otra, aquí sigue abierta.':'Entra cuando quieras. Una ronda son 6 preguntas y unos 5 minutos.'):'Aquí entras cuando quieras estudiar, sin esperar a que te llegue nada. Una ronda son 6 preguntas y unos 5 minutos.'}</p><button class="go" data-a="go">${P.r&&!P.r.end&&P.r.n?'Seguir mi ronda':'Ronda rápida'}</button></div>
-<div class="stats"><div class="stat"><b>${st}</b><span>${st===1?'día seguido':'días seguidos'}</span></div><div class="stat"><b>${P.xp}</b><span>puntos</span></div><div class="stat"><b>${P.rounds}</b><span>${P.rounds===1?'ronda':'rondas'}</span></div></div>
-<div><h3>${RANKS[Math.min(lv,RANKS.length-1)]}</h3><p class="es" style="margin:4px 0 8px">${150-into} puntos para el siguiente rango${st?'':'. Las luces de arriba se prenden con cada día que entras'}</p><div class="bar"><i style="width:${Math.round(into/1.5)}%"></i></div></div>
+  const did=P.days.includes(today()),away=P.days.length?dayN(today())-dayN(P.days[P.days.length-1]):0;
+  return `${sky(Math.min(7,st))}<main><div class="hello"><h1>La terraza</h1><p>${P.rounds||cp.some(c=>c.st)?(away>3?'Qué bueno verte. Todo está como lo dejaste, y una ronda son unos 5 minutos.':did?'Hoy ya sumaste. Si quieres otra, aquí sigue abierta.':'Entra cuando quieras. Una ronda son 6 preguntas y unos 5 minutos.'):'Aquí entras cuando quieras estudiar, sin esperar a que te llegue nada. Una ronda son 6 preguntas y unos 5 minutos.'}</p><button class="go" data-a="go">${P.r&&!P.r.end&&P.r.n?'Seguir mi ronda':'Ronda rápida'}</button></div>
+<div class="stats"><div class="stat"><b>${st}</b><span>${st===1?'día de racha':'días de racha'}</span></div><div class="stat"><b>${P.xp}</b><span>puntos</span></div><div class="stat"><b>${P.rounds}</b><span>${P.rounds===1?'ronda':'rondas'}</span></div></div>
+<div><h3>${RANKS[Math.min(lv,RANKS.length-1)]}</h3><p class="es" style="margin:4px 0 8px">${150-into} puntos para el siguiente rango${st?'':'. Las luces de arriba se prenden con cada día que entras'}. Un día de descanso a la semana no rompe tu racha</p><div class="bar"><i style="width:${Math.round(into/1.5)}%"></i></div></div>
 <div class="caps"><h2>Capítulos</h2><p class="es">Empieza el que quieras, a la hora que quieras. La historia va en orden.</p>${cp.map(c=>`<div class="cap"><p>Capítulo ${c.n}: ${c.t}<small>${c.m}, unos 25 minutos${c.st===2?'. Terminado':c.st===1?'. Lo dejaste a medias':c===nx?'. Sigue este':''}</small></p><a class="${c.st===1||c===nx?'go':'quiet'}" href="${c.n}/">${c.st===2?'Repetir':c.st===1?'Seguir':'Empezar'}</a></div>`).join('')}</div>
 ${seen.length?`<div class="caps"><h2>Tus luces</h2><p class="es">Cada tema se prende cuando aciertas preguntas más difíciles. Tres luces: ya es tuyo.</p><div class="lights">${seen.map(k=>`<div class="lt"><span>${C[k][0]}</span>${dots(cc(k).ok?cc(k).lv:0)}</div>`).join('')}</div></div>`:''}
 <p class="es">Se guarda sola en este dispositivo. Tu papá recibe un aviso cuando terminas una ronda.</p></main>`};
@@ -130,14 +131,15 @@ const quiz=()=>{const r=P.r,x=r.q[r.n],q=B[x.i],done=r.pick!==null,gold=r.n===r.
   return h+`</div><div><button class="quiet" data-a="home">Salir y seguir después</button></div></main>`};
 const result=()=>{const r=P.r,n=r.res.filter(Boolean).length,st=streak(),lv=level(),mm=MEMES[(P.rounds+n)%MEMES.length];
   const line=n===6?'Ronda perfecta.':n>=4?'Buena ronda.':'Ronda hecha, y eso es lo que cuenta.';
-  return `${sky(Math.min(7,st))}<main><div><p class="score">${n} de 6</p><h2>${line}</h2></div><p>Ganaste ${r.pts} puntos. Vas en ${st} ${st===1?'día seguido':'días seguidos'} y tu rango es ${RANKS[Math.min(lv,RANKS.length-1)]}.</p>
+  return `${sky(Math.min(7,st))}<main><div><p class="score">${n} de 6</p><h2>${line}</h2></div><p>Ganaste ${r.pts} puntos. Vas en ${st} ${st===1?'día de racha':'días de racha'} y tu rango es ${RANKS[Math.min(lv,RANKS.length-1)]}.</p>
+${r.back?.length?`<div class="note ok"><strong>La última vez no te salió y hoy sí:</strong><ul class="ups">${r.back.map(k=>`<li>${C[k][0]}</li>`).join('')}</ul></div>`:''}
 ${r.ups.length?`<div class="note ok"><strong>Subiste de nivel en:</strong><ul class="ups">${r.ups.map(k=>`<li>${C[k][0]}</li>`).join('')}</ul></div>`:''}
 ${n<6?`<p class="es">Lo que no salió vuelve otro día con otra pregunta. Así se queda.</p>`:''}
 <div class="meme"><p>${mm[0]}</p><p>${mm[1]}</p></div>
 <div class="row"><button class="go" data-a="again">Otra ronda</button><button class="quiet" data-a="home">Volver a la terraza</button></div></main>`};
 const draw=up=>{const r=P.r;app.innerHTML=!r||r.view!==1?home():r.end?result():quiz();save();if(up)scrollTo(0,0)};
 const answer=pick=>{const r=P.r,x=r.q[r.n],q=B[x.i],ok=!x.o?pick===q[3]:pick===0;r.pick=pick;r.res[r.n]=ok?1:0;
-  const up=note(P,q[0],ok,x.i);
+  const e0=cc(q[0]),back=ok&&e0.due&&e0.last&&e0.last!==today();const up=note(P,q[0],ok,x.i);if(back)(r.back??=[]).push(q[0]);
   if(ok){r.run++;if(up)r.ups.push(q[0]);const g=(10*q[1]+(r.run>=3?5:0))*(r.n===r.gold?2:1);r.pts+=g;P.xp+=g;return g}
   r.run=0;return 0};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,r=P.r;let up=false,won=0;
