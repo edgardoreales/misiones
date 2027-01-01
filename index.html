@@ -1,1 +1,214 @@
-<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Misiones</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#a3205a;color:#fff;font:20px/1.5 system-ui,sans-serif;text-align:center"><p style="padding:24px">Abre la misión desde el enlace que te llegó</p></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La terraza</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b0a24;--ink:#ffe6ee;--soft:#d9a3b9;--card:#2e1340;--line:#6b2b4b;--agar:#a3205a;--colony:#ffd34f;--good:#6fe0cc;--goodbg:#0c3f39;--fix:#ffcf7a;--fixbg:#4a2d05}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,9vw,64px);font-weight:800}h2{font-size:clamp(26px,5vw,36px);font-weight:700}h3{font-size:20px;font-weight:700}
+p{margin:0;max-width:62ch}
+button,input{font:inherit;color:inherit}
+button,.go{min-height:48px;border-radius:14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--colony);outline-offset:3px}
+.go{display:inline-block;background:var(--colony);color:#2c0a1c;border:0;padding:12px 26px;font-weight:700;font-size:18px;text-decoration:none;line-height:24px}
+.go:hover{background:#ffe07a}.go:disabled{opacity:.42;cursor:not-allowed}
+.quiet{display:inline-block;background:none;border:2px solid var(--line);padding:9px 18px;font-weight:600;text-decoration:none;color:inherit;line-height:26px}
+.es{color:var(--soft);font-size:16px}
+main{max-width:792px;margin:auto;padding:28px 16px 72px;display:grid;gap:24px}
+.sky{position:relative;padding:34px 16px 0;max-width:792px;margin:auto}
+.sky svg{width:100%;display:block}
+.hello{display:grid;gap:14px;justify-items:start}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font:800 clamp(30px,8vw,44px)/1 Gabarito,sans-serif;color:var(--colony);font-variant-numeric:tabular-nums}
+.stat span{font-size:15px;color:var(--soft)}
+.bar{height:12px;border-radius:99px;background:#160719;overflow:hidden}.bar i{display:block;height:100%;background:var(--colony);border-radius:99px}
+.caps{display:grid;gap:12px}
+.cap{background:var(--card);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.cap p{font-weight:600}.cap small{display:block;color:var(--soft);font-size:15px;font-weight:400}
+.cap.off{opacity:.6}
+.lights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.lt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:16px}
+.lt svg{width:58px;height:18px}
+@media(max-width:520px){.lights{grid-template-columns:minmax(0,1fr)}}
+header{position:sticky;top:0;z-index:2;background:var(--agar);color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(16px,calc(50vw - 380px))}
+header b{font-family:Gabarito;font-size:18px;display:block;line-height:1.2}header span{font-size:15px;color:#ffdbe7}
+header .pts{margin-left:auto;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:14px}
+.q>p:first-child{font-size:20px;font-weight:600;line-height:1.4}
+.q.gold{outline:3px solid var(--colony)}
+.tag{justify-self:start;background:var(--colony);color:#2c0a1c;font-weight:700;border-radius:99px;padding:2px 14px;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--bg);border:2px solid var(--line);padding:12px 16px;text-align:left;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--colony)}.opt:disabled{cursor:default;color:inherit}
+.opt.ok{background:var(--goodbg);border-color:var(--good)}.opt.no{background:var(--fixbg);border-color:var(--fix)}
+.note{border-radius:14px;padding:14px 18px;background:var(--fixbg)}.note.ok{background:var(--goodbg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+input[data-n]{font:700 22px Gabarito,sans-serif;width:130px;min-height:48px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
+.score{font:800 clamp(64px,16vw,112px)/.9 Gabarito;color:var(--colony)}
+.ups{margin:0;padding-left:20px;display:grid;gap:6px}
+.meme{background:var(--colony);color:#2c0a1c;border-radius:18px;padding:20px 22px;display:grid;gap:10px}
+.meme p{font:800 clamp(21px,4.6vw,28px)/1.12 Gabarito,sans-serif;text-wrap:balance}
+.pop{position:fixed;z-index:5;font:800 30px Gabarito,sans-serif;color:#2c0a1c;background:var(--colony);border-radius:99px;padding:2px 16px;pointer-events:none}
+.conf{position:fixed;z-index:4;top:70px;left:50%;width:10px;height:14px;border-radius:3px;pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop 1.1s ease-out forwards}.conf{animation:conf 1s ease-out forwards}.bar i{transition:width .8s cubic-bezier(.2,.8,.2,1)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.25);opacity:1}70%{opacity:1}to{transform:translateY(-34px);opacity:0}}
+@keyframes conf{0%{opacity:1;transform:none}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@media(max-width:420px){.stats{gap:8px}.stat{padding:12px 10px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const KEY='juli-base-v1',HOOK='https://automation.quan-tek.com/webhook/juli-paso-BhDt2yUpUwow';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Temas: clave corta (viaja en el aviso), nombre visible y materia. */
+const C={resist:['Resistant or susceptible','b'],mutac:['Mutations','b'],selec:['Natural selection','b'],relac:['Relationships in graphs','b'],muestra:['Samples','b'],verbos:['Command terms','b'],estomago:['Stomach cells','b'],digest:['Digestion steps','b'],auxin:['Auxin and light','b'],unidades:['Units: mm and µm','b'],osmosis:['Osmosis','b'],
+ predict:['Predict','m'],lineal:['Linear rules','m'],verify:['Verify','m'],justify:['Justify','m'],nolineal:['Linear or not','m'],atras:['Working backwards','m'],cuadrat:['Rows and columns','m']};
+/* Banco: [tema, nivel 1-3, pregunta, opciones (la primera es la correcta) o número, explicación]. */
+const B=[
+['resist',1,'A bacterium dies when the antibiotic is added. It is…',['susceptible','resistant','immune'],'Susceptible: el antibiótico sí le hace daño.'],
+['resist',2,'On an agar plate, the clear zone around antibiotic disc X is very large. The bacteria are…',['susceptible to X','resistant to X','feeding on X'],'Zona clara grande: el antibiótico mató a las bacterias alrededor del disco. Son susceptibles.'],
+['resist',3,'Plate 1 has a 24 mm clear zone. Plate 2 has no clear zone. Which plate shows resistant bacteria, and why?',['Plate 2: the bacteria grow right up to the disc','Plate 1: the big zone shows strong bacteria','Plate 2: the antibiotic killed everything'],'Sin zona clara, las bacterias crecen pegadas al disco: el antibiótico no les hace nada.'],
+['mutac',1,'A mutation is…',['a random change in DNA','a change the bacterium chooses to make','a type of antibiotic'],'Es un cambio al azar en el DNA. Nadie lo escoge.'],
+['mutac',2,'Which chain is in the right order?',['DNA changes, so the protein changes shape, so the antibiotic cannot bind','The antibiotic cannot bind, so the DNA changes, so the protein changes','The protein changes, so the antibiotic changes, so the DNA changes'],'Siempre en ese orden: DNA, proteína, antibiótico.'],
+['mutac',3,'A student writes: “The bacteria mutated because they wanted to survive the antibiotic.” What is wrong?',['Mutations are random; the antibiotic only leaves alive the ones that already had the mutation','Nothing, the sentence is correct','Bacteria do not have DNA'],'La bacteria no quiere nada. La mutación ya estaba; el antibiótico solo deja vivas a las que la tenían.'],
+['selec',1,'After years of antibiotic use, most bacteria in a hospital are resistant. This process is called…',['natural selection','osmosis','digestion'],'Natural selection: sobreviven y se reproducen las que aguantan.'],
+['selec',2,'Why does heavy antibiotic use increase the percentage of resistant bacteria?',['It kills the susceptible ones, so the resistant ones survive and reproduce','It teaches bacteria how to resist','It makes every antibiotic weaker'],'Mueren las susceptibles y queda espacio para las resistentes.'],
+['selec',3,'A patient stops her antibiotic after 2 days because she feels better. Why is that risky?',['The most resistant bacteria may still be alive and can multiply','The antibiotic stays in the body forever','Susceptible bacteria turn into viruses'],'Las últimas en morir son las más resistentes. Si paras antes, quedan ellas y se multiplican.'],
+['relac',1,'Which sentence states a relationship?',['As temperature increases, the rate of reaction increases','Temperature is measured in °C','The reaction was repeated three times'],'Una relación nombra las dos variables y dice cómo cambian juntas.'],
+['relac',2,'A graph shows that when study time goes up, test scores go up. Which is the best “state the relationship” answer?',['As study time increases, test scores increase','Study time is important for students','Students studied between 1 and 5 hours'],'“As … increases, … increases”: las dos variables y hacia dónde va cada una.'],
+['relac',3,'Ice cream sales and sunburn cases both go up in July. Can we say ice cream causes sunburn?',['No: they rise together, but that alone does not prove one causes the other','Yes: they go up together','Yes, if the graph is a straight line'],'Que suban juntas no prueba que una cause la otra. Aquí las dos dependen del sol.'],
+['muestra',1,'The group you actually measured is the…',['sample','population','variable'],'Sample es a quienes mediste. Population es de quienes quieres hablar.'],
+['muestra',2,'Which sample best represents teenagers in Colombia?',['2,000 teenagers from many cities and ages','20 friends from one class','500 teenagers from one private school'],'Grande y variada, parecida al grupo completo.'],
+['muestra',3,'A survey inside a gym finds that 90% of people exercise every day. Why is this weak evidence that 90% of the city exercises daily?',['People in a gym are not like the whole city, so the sample is not representative','Because 90% is too high to be true','Because surveys are never reliable'],'Preguntaste justo donde va la gente que hace ejercicio. Esa muestra no se parece a la ciudad.'],
+['verbos',1,'“State” asks you to…',['give a short, direct answer without explaining','give both sides and a conclusion','explain every step in detail'],'State: la respuesta directa, sin el porqué.'],
+['verbos',1,'Which command term needs both sides and a conclusion with a reason?',['Discuss','Describe','State'],'Discuss: un lado, el otro y tu decisión con un because.'],
+['verbos',2,'“Explain…” [3 marks]. What does the examiner expect?',['A chain of three linked ideas, using because or so','Three definitions','One precise word'],'Explain pide causas conectadas. Tres puntos, tres ideas.'],
+['verbos',3,'“Suggest why…” [2 marks]. Which plan earns both marks?',['Give a possible reason and say why it matters','Copy the question and add a definition','List every fact you remember'],'Suggest: una razón posible y por qué importa. Dos puntos, dos partes.'],
+['estomago',1,'Which stomach cells make the acid?',['Parietal cells','Chief cells','Goblet cells'],'Parietal cells hacen el ácido. Chief cells, la pepsina. Goblet cells, el moco.'],
+['estomago',2,'Goblet cells protect the stomach lining by making…',['mucus','pepsin','hydrochloric acid'],'Mucus: la capa que evita que el ácido dañe la pared.'],
+['estomago',3,'A drug blocks the chief cells. What is affected first?',['Protein digestion, because less pepsin is made','Protection of the lining, because less mucus is made','Acid production'],'Chief cells hacen pepsina, la enzima que digiere proteína.'],
+['digest',1,'Taking food into the mouth is…',['ingestion','egestion','absorption'],'Ingestion: entra. Egestion: sale lo que no se digirió.'],
+['digest',2,'Nutrients pass through the villi into the blood. This is…',['absorption','digestion','ingestion'],'Absorption: lo ya digerido pasa a la sangre.'],
+['digest',3,'Which order is correct?',['ingestion, digestion, absorption, egestion','digestion, ingestion, egestion, absorption','ingestion, absorption, digestion, egestion'],'Entra, se rompe, pasa a la sangre y sale lo que sobró.'],
+['auxin',1,'Growing towards the light is called…',['phototropism','photosynthesis','osmosis'],'Phototropism: photo es luz, tropism es moverse hacia algo.'],
+['auxin',2,'Light comes from the left. Which side of the shoot grows more?',['The right side, which is in the shade','The left side, which gets the light','Both sides grow the same'],'El auxin se acumula en el lado con sombra y ese lado crece más.'],
+['auxin',3,'Which explanation of the bend is complete and in order?',['Auxin builds up on the shaded side, those cells elongate more, so the shoot bends towards the light','Light pulls the shoot, so the auxin disappears','Auxin builds up on the sunny side and those cells shrink'],'Tres pasos: auxin en la sombra, esas células se alargan, el tallo se dobla hacia la luz.'],
+['unidades',1,'How many µm are there in 1 mm?',1000,'1 mm = 1000 µm.'],
+['unidades',2,'A cell is 0.05 mm long. How many µm is that?',50,'De mm a µm se multiplica por 1000: 0.05 × 1000 = 50.'],
+['unidades',3,'A cell is 80 µm wide. How many of these cells fit side by side in 2 mm?',25,'2 mm son 2000 µm. 2000 ÷ 80 = 25.'],
+['osmosis',1,'Osmosis is the movement of…',['water','salt','protein'],'Solo el agua cruza la membrana en la osmosis.'],
+['osmosis',2,'A cell is placed in very salty water. What happens?',['Water leaves the cell and it shrinks','Water enters the cell and it swells','Salt leaves the cell'],'Afuera hay más soluto, así que el agua sale hacia allá.'],
+['osmosis',3,'A potato strip gains mass in solution A. What does that tell you?',['Solution A is more dilute than the potato cells, so water moved in','Solution A is more concentrated than the potato cells','The membrane let the sugar in'],'Ganó masa porque entró agua: la solución tenía más agua que las células.'],
+['predict',1,'A pattern goes 4, 7, 10, 13. What comes next?',16,'Sube 3 cada vez: 13 + 3.'],
+['predict',2,'A pattern goes 2, 6, 12, 20. What comes next?',30,'Las diferencias son 4, 6, 8. Sigue 10: 20 + 10.'],
+['predict',3,'A pattern goes 1, 4, 9, 16. What is the 7th term?',49,'Son n × n. El séptimo es 7 × 7.'],
+['lineal',1,'A pattern has 5, 8, 11, 14 lights. Which rule gives Figure n?',['3n + 2','n + 3','5n'],'Sube de a 3, así que 3n. La figura 1 tiene 5: falta + 2.'],
+['lineal',2,'A pattern has 7, 12, 17, 22 lights. Which rule gives Figure n?',['5n + 2','7n','5n + 7'],'Sube de a 5: 5n. Para la figura 1, 5 + 2 = 7.'],
+['lineal',3,'A pattern has 20, 17, 14, 11 lights. Which rule gives Figure n?',['23 − 3n','20 − 3n','3n + 17'],'Baja de a 3: −3n. Con n = 1 tiene que dar 20, así que 23 − 3.'],
+['verify',1,'To verify a rule you…',['test it with a figure you did not use and compare with the real figure','explain why it works using the shape','write it with the letter n'],'Verify es probar y comparar.'],
+['verify',2,'The rule is L = 4n + 1. Figure 5 really has 21 lights. Is the rule verified for Figure 5?',['Yes: 4 × 5 + 1 = 21, and it matches the figure','No: it should give 25','We cannot know without Figure 6'],'La regla da 21 y la figura tiene 21.'],
+['verify',3,'The rule T = 3n + 2 works for Figures 1 and 2. Figure 3 really has 12 lights. What do you conclude?',['The rule fails for Figure 3, so it is not the general rule','The rule is fine: two figures are enough','Figure 3 must be drawn wrong'],'3 × 3 + 2 = 11, y la figura tiene 12. Un caso que falla tumba la regla.'],
+['justify',1,'To justify a rule you…',['explain why it works using how the figure is built','test it with one more number','predict the next figure'],'Justify responde por qué funciona, con la estructura.'],
+['justify',2,'Which answer justifies the rule 2n + 1?',['Figure n has n pairs of lights, which is 2n, plus 1 light that is always there','For n = 3, 2 × 3 + 1 = 7, which is correct','The pattern goes 3, 5, 7'],'La primera habla de cómo está hecha la figura. La segunda verifica y la tercera describe.'],
+['justify',3,'Each figure is a square of n by n tiles plus 2 extra tiles. Which justification earns full marks for T = n² + 2?',['The square has n rows of n tiles, which is n², and 2 extra tiles are always added','n² + 2 gives 3, 6, 11, which matches the figures','The numbers grow faster each time'],'Partes de la figura, cuánto vale cada una con n, y la regla al final.'],
+['nolineal',1,'A pattern goes 3, 6, 9, 12. Is it linear?',['Yes: the difference is always 3','No: it grows too fast','Only for even figures'],'Diferencia constante: lineal.'],
+['nolineal',2,'A pattern goes 2, 5, 10, 17. Is it linear?',['No: the differences are 3, 5, 7','Yes: it always goes up','Yes: it starts at 2'],'La diferencia cambia, así que no es lineal.'],
+['nolineal',3,'Which pattern is not linear?',['1, 3, 6, 10','10, 8, 6, 4','5, 5.5, 6, 6.5'],'1, 3, 6, 10 sube 2, 3, 4. Las otras dos cambian siempre lo mismo, aunque una baje.'],
+['atras',1,'L = 2n + 1. Which figure has 21 lights?',10,'2n + 1 = 21, entonces 2n = 20 y n = 10.'],
+['atras',2,'L = 3n + 4. Which figure has 64 lights?',20,'3n = 60, entonces n = 20.'],
+['atras',3,'L = 5n − 3. Can a figure have exactly 100 lights?',['No: 5n would be 103, and n would not be a whole number','Yes: Figure 20','Yes: Figure 21'],'5n = 103 no da un número entero. Ninguna figura tiene 100.'],
+['cuadrat',1,'A figure has n rows with n lights in each row. How many lights in total?',['n × n','2n','n + n'],'Filas por luces en cada fila.'],
+['cuadrat',2,'Figure n has n rows with n + 2 lights in each row. How many lights are in Figure 10?',120,'10 filas de 12: 10 × 12.'],
+['cuadrat',3,'A pattern has 3, 8, 15, 24 lights. Figure n is a rectangle with n rows. How many lights are in each row?',['n + 2','n + 1','2n'],'1 × 3, 2 × 4, 3 × 5, 4 × 6: cada fila tiene n + 2.']
+];
+const MEMES=[['Yo antes de la ronda: cinco minutos y ya','Yo después: ¿otra?'],['Mi racha','Intocable, mi amor'],['La regla sin verificar','Nico: confía'],['Osmosis: el agua va donde hay más soluto','Yo: donde hay más comida'],['El antibiótico viendo una bacteria resistente','Visto a las 3:14'],['Justify: y te explico por qué','Sofi aprobó este mensaje'],['Mi cerebro a las 11 de la noche','Chief cells make pepsin'],['Discuss: un lado, el otro y mi conclusión','Así también peleo yo']];
+const RANKS=['Recién llegada','Residente','Residente de confianza','Jefa de turno','Jefa de piso','Directora de la terraza','Leyenda del hospital'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayN=s=>Math.round(new Date(s+'T12:00:00').getTime()/864e5);
+const fresh=()=>({c:{},xp:0,days:[],rounds:0,seed:{},r:null,mute:0});
+let P,ac;
+const cc=k=>P.c[k]??={lv:1,run:0,ok:0,no:0,last:'',due:0,seen:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const mark=d=>{if(d&&!P.days.includes(d)){P.days.push(d);P.days.sort();P.days=P.days.slice(-60)}};
+const streak=()=>{let n=0,t=dayN(today());const set=new Set(P.days.map(dayN));if(!set.has(t))t--;while(set.has(t)){n++;t--}return n};
+const level=()=>Math.floor(P.xp/150);
+/* Lo que hizo en los capítulos (mismo dispositivo) entra al perfil una sola vez. */
+const M1={'resistant vs susceptible':'resist','mutación y proteína':'mutac','relación entre variables':'relac','muestra representativa':'muestra','cómo responder un discuss':'verbos'};
+const M2={'encontrar una regla lineal':'lineal','qué es verify':'verify','qué es justify':'justify','lineal o no lineal':'nolineal','usar la regla hacia atrás':'atras'};
+const caps=()=>[['1','mision-hospital-v2','El hospital en alerta','Biología',8,M1],['2','mision-luces-v1','Las luces del apagón','Matemáticas',9,M2]].map(([n,k,t,m,last,map])=>{const s=read(k),st=!s||!s.s?0:s.s>=last?2:1;
+  if(st===2&&!P.seed[n]&&s.f){P.seed[n]=1;P.xp+=60;for(const[name,c]of Object.entries(map)){const e=cc(c);if((s.f.miss||[]).includes(name)){e.no++;e.due=1}else{e.ok++;e.lv=Math.max(e.lv,2)}}
+    if(s.t1){const d=new Date(s.t1);mark(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}}
+  return {n,t,m,st}});
+/* Ronda: abre y cierra con algo que ya domina; en el medio va lo que más necesita, sin repetir tema ni pregunta. */
+const need=k=>{const e=cc(k),idle=e.last?Math.min(6,dayN(today())-dayN(e.last)):3;return (3-e.lv)*2+e.due*4+(e.no>e.ok?1.5:0)+idle*.5+(e.ok+e.no?0:1.2)+Math.random()};
+const pickQ=k=>{const e=cc(k);let pool=B.map((q,i)=>[q,i]).filter(([q])=>q[0]===k);let un=pool.filter(([,i])=>!e.seen.includes(i));if(!un.length){e.seen=[];un=pool}
+  un.sort((a,b)=>Math.abs(a[0][1]-e.lv)-Math.abs(b[0][1]-e.lv)||Math.random()-.5);return un[0][1]};
+const newRound=()=>{const ks=Object.keys(C),by=[...ks].sort((a,b)=>need(b)-need(a));
+  const known=ks.filter(k=>cc(k).ok>0).sort((a,b)=>cc(b).lv-cc(a).lv||cc(b).ok-cc(a).ok);
+  const easy=known.length>=2?known.slice(0,4).sort(()=>Math.random()-.5).slice(0,2):by.slice(-2);
+  const mid=by.filter(k=>!easy.includes(k)).slice(0,4);
+  /* Alterna materias en el medio para que no se sienta a repaso de un solo tema. */
+  mid.sort((a,b)=>(C[a][1]>C[b][1]?1:-1));const alt=[];while(mid.length){alt.push(mid.shift());if(mid.length)alt.push(mid.pop())}
+  const order=[easy[0],...alt,easy[1]];
+  const q=order.map(k=>{const i=pickQ(k),o=Array.isArray(B[i][3])?B[i][3].map((_,j)=>j).sort(()=>Math.random()-.5):null;return {i,o}});
+  P.r={q,n:0,pick:null,val:'',res:[],gold:1+Math.floor(Math.random()*4),pts:0,run:0,ups:[],t0:Date.now(),end:0}};
+const ping=()=>{if(location.hostname==='localhost'||location.protocol==='file:')return;const r=P.r;try{new Image().src=HOOK+'?m=0&k=9&p='+r.pts+'&s='+r.res.filter(Boolean).length+'&t='+Math.max(1,Math.round((Date.now()-r.t0)/60000))+'&n='+streak()+'&d='+r.q.map((x,j)=>B[x.i][0]+':'+(r.res[j]?1:0)).join(',')+'&r='+Date.now()}catch{}};
+const cheer=n=>{const b=app.querySelector('.pts')?.getBoundingClientRect();if(!b)return;
+  const e=document.createElement('div');e.className='pop';e.textContent='+'+n;e.style.top=b.bottom+6+'px';e.style.right='12px';document.body.append(e);setTimeout(()=>e.remove(),1200);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<16;i++){const c=document.createElement('i');c.className='conf';c.style.background=['#ffd34f','#fff','#ff8fb6','#6fe0cc'][i%4];c.style.setProperty('--x',(Math.random()*300-150|0)+'px');c.style.setProperty('--y',(Math.random()*220+40|0)+'px');c.style.setProperty('--r',(Math.random()*720|0)+'deg');document.body.append(c);setTimeout(()=>c.remove(),1100)}
+  if(!P.mute)try{ac??=new AudioContext();[660,880,P.r&&P.r.run>=3?1175:0].filter(Boolean).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)})}catch{}};
+const app=document.getElementById('app');
+const dots=lv=>`<svg viewBox="0 0 58 18" role="img" aria-label="Nivel ${lv} de 3">${[0,1,2].map(i=>`<circle cx="${9+i*20}" cy="9" r="7" fill="${i<lv?'#ffd34f':'#4a1f3a'}"/>`).join('')}</svg>`;
+const sky=n=>`<div class="sky"><svg viewBox="0 0 760 130" aria-hidden="true"><circle cx="690" cy="40" r="26" fill="#ffe9a8"/><circle cx="680" cy="33" r="23" fill="#1b0a24"/>${[[60,30],[180,16],[300,44],[430,20],[560,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`).join('')}<path d="M10 58q370 90 740 0" fill="none" stroke="#8a6a9a" stroke-width="3"/>${[0,1,2,3,4,5,6].map(i=>{const t=(i+.5)/7,x=10+740*t,y=58+180*t*(1-t)+12;return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="13" fill="${i<n?'#ffd34f':'#4a1f3a'}"/>`}).join('')}</svg></div>`;
+const home=()=>{const cp=caps(),st=streak(),lv=level(),into=P.xp%150,seen=Object.keys(C).filter(k=>P.c[k]&&(P.c[k].ok+P.c[k].no)>0);
+  const did=P.days.includes(today());
+  return `${sky(Math.min(7,st))}<main><div class="hello"><h1>La terraza</h1><p>${P.rounds||cp.some(c=>c.st)?(did?'Hoy ya sumaste. Si quieres otra, aquí sigue abierta.':'Entra cuando quieras. Una ronda son 6 preguntas y unos 5 minutos.'):'Aquí entras cuando quieras estudiar, sin esperar a que te llegue nada. Una ronda son 6 preguntas y unos 5 minutos.'}</p><button class="go" data-a="go">${P.r&&!P.r.end&&P.r.n?'Seguir mi ronda':'Ronda rápida'}</button></div>
+<div class="stats"><div class="stat"><b>${st}</b><span>${st===1?'día seguido':'días seguidos'}</span></div><div class="stat"><b>${P.xp}</b><span>puntos</span></div><div class="stat"><b>${P.rounds}</b><span>${P.rounds===1?'ronda':'rondas'}</span></div></div>
+<div><h3>${RANKS[Math.min(lv,RANKS.length-1)]}</h3><p class="es" style="margin:4px 0 8px">${150-into} puntos para el siguiente rango${st?'':'. Las luces de arriba se prenden con cada día que entras'}</p><div class="bar"><i style="width:${Math.round(into/1.5)}%"></i></div></div>
+<div class="caps"><h2>Capítulos</h2>${cp.map(c=>`<div class="cap"><p>Capítulo ${c.n}: ${c.t}<small>${c.m}, unos 25 minutos${c.st===2?'. Terminado':c.st===1?'. Lo dejaste a medias':''}</small></p><a class="${c.st===2?'quiet':'go'}" href="${c.n}/">${c.st===2?'Repetir':c.st===1?'Seguir':'Empezar'}</a></div>`).join('')}<div class="cap off"><p>Capítulo 3<small>Se está escribiendo. Depende de lo que pase en la terraza</small></p></div></div>
+${seen.length?`<div class="caps"><h2>Tus luces</h2><p class="es">Cada tema se prende cuando aciertas preguntas más difíciles. Tres luces: ya es tuyo.</p><div class="lights">${seen.map(k=>`<div class="lt"><span>${C[k][0]}</span>${dots(cc(k).ok?cc(k).lv:0)}</div>`).join('')}</div></div>`:''}
+<p class="es">Se guarda sola en este dispositivo. Tu papá recibe un aviso cuando terminas una ronda.</p></main>`};
+const top=()=>{const r=P.r;return `<header><div><b>Ronda rápida</b><span>Pregunta ${Math.min(r.n+1,6)} de 6</span></div><div class="pts" aria-live="polite">${r.pts} puntos${r.run>=2?`<span style="display:block">Racha de ${r.run}</span>`:''}</div></header>`};
+const quiz=()=>{const r=P.r,x=r.q[r.n],q=B[x.i],done=r.pick!==null,gold=r.n===r.gold,num=!x.o;
+  const ok=done&&(num?r.pick===q[3]:r.pick===0);
+  let h=`${top()}<main><div class="q ${gold?'gold':''}">${gold?'<span class="tag">Luz dorada: vale doble</span>':''}<p>${esc(q[2])}</p>`;
+  if(num)h+=done?`<div class="note ${ok?'ok':''}">${ok?'Tu respuesta':'La respuesta es'}: <b>${q[3]}</b></div>`:`<div class="row"><input id="num" inputmode="decimal" autocomplete="off" aria-label="Tu respuesta" data-n value="${esc(r.val)}"><button class="go" data-a="chk" ${r.val.trim()?'':'disabled'}>Comprobar</button></div>`;
+  else h+=`<div class="opts">${x.o.map(j=>`<button class="opt ${done&&j===0?'ok':done&&j===r.pick?'no':''}" data-a="ans" data-j="${j}" ${done?'disabled':''}>${esc(q[3][j])}</button>`).join('')}</div>`;
+  if(done)h+=`<div class="note ${ok?'ok':''}" role="status"><strong>${ok?['Bien.','Esa es.','Correcto.','Exacto.'][r.n%4]:'Todavía no.'}</strong> ${q[4]}</div><div><button class="go" data-a="nx">${r.n<5?'Siguiente':'Ver cómo me fue'}</button></div>`;
+  return h+`</div><div><button class="quiet" data-a="home">Salir y seguir después</button></div></main>`};
+const result=()=>{const r=P.r,n=r.res.filter(Boolean).length,st=streak(),lv=level(),mm=MEMES[(P.rounds+n)%MEMES.length];
+  const line=n===6?'Ronda perfecta.':n>=4?'Buena ronda.':'Ronda hecha, y eso es lo que cuenta.';
+  return `${sky(Math.min(7,st))}<main><div><p class="score">${n} de 6</p><h2>${line}</h2></div><p>Ganaste ${r.pts} puntos. Vas en ${st} ${st===1?'día seguido':'días seguidos'} y tu rango es ${RANKS[Math.min(lv,RANKS.length-1)]}.</p>
+${r.ups.length?`<div class="note ok"><strong>Subiste de nivel en:</strong><ul class="ups">${r.ups.map(k=>`<li>${C[k][0]}</li>`).join('')}</ul></div>`:''}
+${n<6?`<p class="es">Lo que no salió vuelve otro día con otra pregunta. Así se queda.</p>`:''}
+<div class="meme"><p>${mm[0]}</p><p>${mm[1]}</p></div>
+<div class="row"><button class="go" data-a="again">Otra ronda</button><button class="quiet" data-a="home">Volver a la terraza</button></div></main>`};
+const draw=up=>{const r=P.r;app.innerHTML=!r||r.view!==1?home():r.end?result():quiz();save();if(up)scrollTo(0,0)};
+const answer=pick=>{const r=P.r,x=r.q[r.n],q=B[x.i],e=cc(q[0]),ok=!x.o?pick===q[3]:pick===0;r.pick=pick;r.res[r.n]=ok?1:0;e.last=today();e.seen.push(x.i);
+  if(ok){e.ok++;e.run++;e.due=0;r.run++;if(e.run>=2&&e.lv<3){e.lv++;e.run=0;r.ups.push(q[0])}const g=(10*q[1]+(r.run>=3?5:0))*(r.n===r.gold?2:1);r.pts+=g;P.xp+=g;return g}
+  e.no++;e.run=0;e.due=1;e.lv=Math.max(1,e.lv-1);r.run=0;return 0};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,r=P.r;let up=false,won=0;
+  if(a==='go'){if(!r||r.end||!r.n&&r.pick===null)newRound();P.r.view=1;up=true}
+  if(a==='again'){newRound();P.r.view=1;up=true}
+  if(a==='home'){if(r)r.view=0;up=true}
+  if(a==='ans')won=answer(+b.dataset.j);
+  if(a==='chk'){const v=parseFloat(r.val.replace(',','.').replace(/[^0-9.]/g,''));if(Number.isFinite(v))won=answer(v);else return}
+  if(a==='nx'){r.n++;r.pick=null;r.val='';up=true;if(r.n>=6){r.end=1;P.rounds++;P.xp+=20;r.pts+=20;mark(today());draw(up);ping();return}}
+  draw(up);if(won)cheer(won)});
+app.addEventListener('input',e=>{if(e.target.dataset.n!==undefined){P.r.val=e.target.value;const b=app.querySelector('[data-a=chk]');if(b)b.disabled=!e.target.value.trim();save()}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.n!==undefined)app.querySelector('[data-a=chk]')?.click()});
+const p0=read(KEY);P=p0&&p0.c&&Array.isArray(p0.days)?p0:fresh();if(P.r)P.r.view=0;draw();
+}
+</script>
+</body>
+</html>
